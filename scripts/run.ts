@@ -1,6 +1,6 @@
 /**
- * Boot the cc-tui surface directly: load the three bundle patch layers from
- * workspace source (dsh-base → dsh-working-activity → dsh-cc-tui), compose
+ * Boot the pi-tui surface directly: load the three bundle patch layers from
+ * workspace source (dsh-base → dsh-working-activity → dsh-pi-tui), compose
  * them, and hand them to boot() with a root config anchored in the healed
  * module-fallback directory. This bypasses the profile directory system
  * (loadProfile / resolveBundleDir / profile package.json) entirely — those
@@ -14,8 +14,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 // Pin DSH_HOME before any import that reads it. The cmd launcher's
 // `set DSH_HOME=...` does not reliably survive PowerShell → cmd → tsx.cmd.
-if (!process.env.DSH_HOME?.endsWith('.dsh-cc')) {
-  process.env.DSH_HOME = resolve(homedir(), '.dsh-cc')
+if (!process.env.DSH_HOME?.endsWith('.dsh-pi')) {
+  process.env.DSH_HOME = resolve(homedir(), '.dsh-pi')
 }
 
 // Force React's production build BEFORE boot() pulls in the plugin tree.
@@ -41,19 +41,19 @@ import type { Context } from '@deepseek-ai/cordis'
 const here = fileURLToPath(new URL('.', import.meta.url))
 const workspace = resolve(here, '../../../..')
 const dshHome = process.env.DSH_HOME
-const profileDir = join(dshHome, 'profiles', 'cc-tui')
+const profileDir = join(dshHome, 'profiles', 'pi-tui')
 const rootConfig = join(profileDir, 'cordis.yml')
 const userPatch = join(profileDir, 'cordis.patch.yml')
 const homePatch = join(dshHome, 'cordis.patch.yml')
 const diagFile = join(dshHome, 'last-boot-diagnostic.txt')
 
 // --- Heap watchtower (leak forensics) ---------------------------------------
-// dsh-cc OOM'd twice in real long sessions (~4GB in 19-42min). The render
+// dsh-pi OOM'd twice in real long sessions (~4GB in 19-42min). The render
 // caches are bounded now, but something else still grows. This sampler logs
-// heapUsed/rss every 30s to ~/.dsh-cc/heap-watch.log and writes a full
+// heapUsed/rss every 30s to ~/.dsh-pi/heap-watch.log and writes a full
 // heapsnapshot when crossing 3GB, so the next crash brings its own evidence.
-// Disable with DSH_CC_HEAP_WATCH=0.
-if (process.env.DSH_CC_HEAP_WATCH !== '0') {
+// Disable with DSH_PI_HEAP_WATCH=0.
+if (process.env.DSH_PI_HEAP_WATCH !== '0') {
   const { appendFileSync, mkdirSync } = await import('node:fs')
   const v8 = await import('node:v8')
   const logFile = join(dshHome, 'heap-watch.log')
@@ -108,7 +108,7 @@ if (!process.env.DEEPSEEK_API_KEY) {
  */
 function writePreBootDiagnostic(): void {
   const lines: string[] = []
-  lines.push(`cc-tui boot diagnostic — ${new Date().toISOString()}`)
+  lines.push(`pi-tui boot diagnostic — ${new Date().toISOString()}`)
   lines.push(`node: ${process.version}  platform: ${process.platform}/${process.arch}`)
   lines.push(`workspace: ${workspace}`)
   lines.push(`DSH_HOME: ${dshHome}`)
@@ -118,12 +118,12 @@ function writePreBootDiagnostic(): void {
   lines.push(`DEEPSEEK_API_KEY: ${process.env.DEEPSEEK_API_KEY ? 'set (' + process.env.DEEPSEEK_API_KEY.length + ' chars)' : '(unset)'}`)
   lines.push(`stdout.isTTY: ${process.stdout.isTTY}`)
   lines.push('--- bundle patch sources ---')
-  for (const label of ['base', 'working-activity', 'cc-tui']) {
+  for (const label of ['base', 'working-activity', 'pi-tui']) {
     const p = label === 'base'
       ? resolve(workspace, 'packages/bundle/base/cordis.patch.yml')
       : label === 'working-activity'
         ? resolve(workspace, 'packages/activity/working-activity/cordis.patch.yml')
-        : resolve(workspace, 'packages/ui/cc-tui/cordis.patch.yml')
+        : resolve(workspace, 'packages/ui/pi-tui/cordis.patch.yml')
     lines.push(`${label}: ${existsSync(p) ? 'exists (' + statSync(p).size + ' bytes)' : 'MISSING'}`)
   }
   lines.push('--- module fallback ---')
@@ -147,7 +147,7 @@ writePreBootDiagnostic()
 
 // External plugin bundles live under $DSH_HOME/plugins/<name>/.
 // Each has a cordis.patch.yml that the Loader applies as an additional
-// layer. They are loaded between working-activity and cc-tui so cc-tui's
+// layer. They are loaded between working-activity and pi-tui so pi-tui's
 // overrides (persona, llm config) take precedence.
 const pluginsDir = join(dshHome, 'plugins')
 const externalPatchFiles: string[] = []
@@ -189,12 +189,12 @@ const activityPatchPath = resolve(workspace, 'packages/activity/working-activity
 const activityPatches: PatchOptions[] = loadOverlayPatches('dsh', activityPatchPath)
 
 // 3. External plugin bundles (dsh-vision, dsh-pi-adapter, etc.):
-//    loaded before cc-tui so cc-tui's overrides take precedence.
+//    loaded before pi-tui so pi-tui's overrides take precedence.
 const externalPatches: PatchOptions[] = externalPatchFiles.flatMap(f => loadOverlayPatches('dsh', f))
 
-// 4. dsh-cc-tui: overrides base rows (persona, llm, compact, etc.),
-//    overrides working-activity cadence, inserts cc-tui front door + SQLite.
-const ccTuiPatchPath = resolve(workspace, 'packages/ui/cc-tui/cordis.patch.yml')
+// 4. dsh-pi-tui: overrides base rows (persona, llm, compact, etc.),
+//    overrides working-activity cadence, inserts pi-tui front door + SQLite.
+const ccTuiPatchPath = resolve(workspace, 'packages/ui/pi-tui/cordis.patch.yml')
 const ccTuiPatches: PatchOptions[] = loadOverlayPatches('dsh', ccTuiPatchPath)
 
 // 4. User layers (optional): profile-local + home-level patches.
@@ -220,7 +220,7 @@ const allPatches: PatchOptions[] = [
 healProfilesModuleFallback(INSTALL_ANCHOR)
 
 // Write the empty root config the Loader anchors on.
-writeFileSync(rootConfig, '# cc-tui root — composed from bundle patches\n[]\n')
+writeFileSync(rootConfig, '# pi-tui root — composed from bundle patches\n[]\n')
 
 const app: { current?: Context } = {}
 
@@ -279,7 +279,7 @@ try {
   }
 } catch (error) {
   const detail = error instanceof Error ? error.stack ?? error.message : String(error)
-  process.stderr.write(`cc-tui boot failed: ${detail}\n`)
+  process.stderr.write(`pi-tui boot failed: ${detail}\n`)
   // Append error to diagnostic.
   try {
     const existing = readFileSync(diagFile, 'utf8')

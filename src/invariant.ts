@@ -1,20 +1,20 @@
 /**
- * Package-owned invariant companion for `@deepseek-ai/dsh-cc-tui`.
+ * Package-owned invariant companion for `@deepseek-ai/dsh-pi-tui`.
  *
  * The vendored Ink core under `src/ink` is third-party code written against
  * looser compiler flags; the relaxed `tsconfig` options exist only for that
  * subtree and must not spread to new code.
- * @module @deepseek-ai/dsh-cc-tui/invariant
+ * @module @deepseek-ai/dsh-pi-tui/invariant
  */
 
 /* jscpd:ignore-start */
 import type { Context } from '@deepseek-ai/cordis'
 import type { InvariantInstaller } from '@deepseek-ai/dsh-invariants'
 
-const PACKAGE_NAME = '@deepseek-ai/dsh-cc-tui'
+const PACKAGE_NAME = '@deepseek-ai/dsh-pi-tui'
 
 /** Cordis companion plugin name. */
-export const name = 'cc-tui-invariant'
+export const name = 'pi-tui-invariant'
 /** Service required before the companion can reserve package ownership. */
 export const inject = ['invariants']
 

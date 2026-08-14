@@ -3,7 +3,7 @@
  * with a black-hole fake stdout. Reproduces the real-terminal heap growth
  * without needing a terminal.
  *
- * Usage: node --expose-gc --import tsx/esm packages/ui/cc-tui/scripts/leak-hunt-c.mts [rounds]
+ * Usage: node --expose-gc --import tsx/esm packages/ui/pi-tui/scripts/leak-hunt-c.mts [rounds]
  */
 import { resolve, join } from 'node:path'
 import { homedir } from 'node:os'
@@ -14,7 +14,7 @@ import { EventEmitter } from 'node:events'
 import v8 from 'node:v8'
 import React from 'react'
 
-process.env.DSH_HOME = resolve(homedir(), '.dsh-cc')
+process.env.DSH_HOME = resolve(homedir(), '.dsh-pi')
 const workspace = resolve(import.meta.dirname, '../../../..')
 const dshHome = process.env.DSH_HOME
 const ROUNDS = Number(process.argv[2] ?? 10)
@@ -50,14 +50,14 @@ const { SessionId } = await import('@deepseek-ai/dsh-session')
 const patches = [
   ...loadOverlayPatches('dsh', resolve(workspace, 'packages/bundle/base/cordis.patch.yml')),
   ...loadOverlayPatches('dsh', resolve(workspace, 'packages/activity/working-activity/cordis.patch.yml')),
-  ...loadOverlayPatches('dsh', resolve(workspace, 'packages/ui/cc-tui/cordis.patch.yml')),
-  { id: 'cc-tui', disabled: true },
+  ...loadOverlayPatches('dsh', resolve(workspace, 'packages/ui/pi-tui/cordis.patch.yml')),
+  { id: 'pi-tui', disabled: true },
 ]
 healProfilesModuleFallback(resolve(workspace, 'apps/cli/package.json'))
-writeFileSync(join(dshHome, 'profiles/cc-tui/cordis.yml'), '[]\n')
+writeFileSync(join(dshHome, 'profiles/pi-tui/cordis.yml'), '[]\n')
 
 console.error(`[leakC] rounds=${ROUNDS} booting...`)
-const ctx = await boot('dsh', join(dshHome, 'profiles/cc-tui/cordis.yml'), patches, async () => {})
+const ctx = await boot('dsh', join(dshHome, 'profiles/pi-tui/cordis.yml'), patches, async () => {})
 const agents = ctx.get('agents')
 
 const handle = await agents.create({

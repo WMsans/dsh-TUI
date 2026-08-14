@@ -4,7 +4,7 @@
  *   node --import tsx/esm scripts/probe.ts
  */
 const plugins = [
-  '@deepseek-ai/dsh-cc-tui',
+  '@deepseek-ai/dsh-pi-tui',
   '@deepseek-ai/dsh-llm-deepseek',
   '@deepseek-ai/dsh-subprocess-local',
   '@deepseek-ai/dsh-bash-local',

@@ -1,7 +1,7 @@
 /**
- * One-shot migration (#24): copy sessions out of the retired cc-tui SQLite
- * store (`~/.dsh-cc/sessions.sqlite`) into the shared JSONL store
- * (`$DSH_HOME/sessions`, i.e. what dsh web and post-#24 cc-tui both use).
+ * One-shot migration (#24): copy sessions out of the retired pi-tui SQLite
+ * store (`~/.dsh-pi/sessions.sqlite`) into the shared JSONL store
+ * (`$DSH_HOME/sessions`, i.e. what dsh web and post-#24 pi-tui both use).
  *
  * Both sides are written/read through the official persistence backends — the
  * sqlite backend decodes its rows (torn-tail repair included), the jsonl
@@ -11,7 +11,7 @@
  *
  *   pnpm tsx scripts/migrate-sessions-to-jsonl.mts [--from <sqlite>] [--to <root>] [--dry-run]
  *
- * Defaults: --from $DSH_CC_SESSION_ROOT ?? ~/.dsh-cc/sessions.sqlite
+ * Defaults: --from $DSH_PI_SESSION_ROOT ?? ~/.dsh-pi/sessions.sqlite
  *           --to   $DSH_HOME/sessions ?? ~/.dsh/sessions
  */
 import { existsSync } from 'node:fs'
@@ -27,7 +27,7 @@ function argValue(flag: string): string | undefined {
   return i !== -1 ? process.argv[i + 1] : undefined
 }
 
-const from = argValue('--from') ?? process.env.DSH_CC_SESSION_ROOT ?? join(homedir(), '.dsh-cc', 'sessions.sqlite')
+const from = argValue('--from') ?? process.env.DSH_PI_SESSION_ROOT ?? join(homedir(), '.dsh-pi', 'sessions.sqlite')
 const to = argValue('--to') ?? join(process.env.DSH_HOME?.trim() ? process.env.DSH_HOME : join(homedir(), '.dsh'), 'sessions')
 const dryRun = process.argv.includes('--dry-run')
 

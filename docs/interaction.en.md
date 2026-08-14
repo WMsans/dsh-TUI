@@ -80,8 +80,8 @@ redelivers them immediately.
 Titles come from the first user message, and entries are ordered by most recent
 use. Confirming switches the Agent and replays persisted events.
 
-On Windows, `dsh-cc.cmd --resume` uses the session ID last written to
-`~/.dsh-cc/resume.txt`.
+On Windows, `dsh-pi.cmd --resume` uses the session ID last written to
+`~/.dsh-pi/resume.txt`.
 
 ### Rewind
 
@@ -117,7 +117,7 @@ owns native scrollback and selection.
 | `Esc` | Cancel an active drag without copying |
 
 Copy prefers OSC 52. Local fallbacks include `wl-copy`, `xclip`, and `xsel`;
-tmux uses `load-buffer -w`. Set `CC_TUI_DISABLE_MOUSE=1` to temporarily disable
+tmux uses `load-buffer -w`. Set `PI_TUI_DISABLE_MOUSE=1` to temporarily disable
 fullscreen mouse handling.
 
 ## `ask_user_question` questionnaires
@@ -162,7 +162,7 @@ Additional forms:
   shows a notification when one is available. The check follows the npm
   registry configuration (`NPM_CONFIG_REGISTRY` or `~/.npmrc`), so mirror
   users see the versions their package manager actually installs. `/update`
-  updates the installed `dsh-cc-tui`, then restarts and resumes the current
+  updates the installed `dsh-pi-tui`, then restarts and resumes the current
   session automatically; wait for an active turn to finish first. It is only
   available under a `dsh --profile <name>` launch (source checkouts get an
   unavailable notice), and an already-latest install is reported as such

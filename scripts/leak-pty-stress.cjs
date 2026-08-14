@@ -1,8 +1,8 @@
 /**
- * leak-pty-stress.cjs — spawn the REAL dsh-cc in a PTY, auto-send realistic
+ * leak-pty-stress.cjs — spawn the REAL dsh-pi in a PTY, auto-send realistic
  * tool-heavy prompts, watch child RSS from outside until it blows or stabilizes.
  *
- * Usage: node packages/ui/cc-tui/scripts/leak-pty-stress.cjs [rounds] [intervalSec]
+ * Usage: node packages/ui/pi-tui/scripts/leak-pty-stress.cjs [rounds] [intervalSec]
  */
 const { spawn } = require('D:/code/projects/test-ccch1mneyyy/packages/pty/pty-local/node_modules/node-pty')
 const { execSync } = require('node:child_process')
@@ -13,15 +13,15 @@ const os = require('node:os')
 const ROUNDS = Number(process.argv[2] ?? 25)
 const INTERVAL_SEC = Number(process.argv[3] ?? 75)
 const WORKSPACE = 'D:/code/projects/test-ccch1mneyyy'
-const LOG = path.join(os.homedir(), '.dsh-cc', 'pty-stress-rss.log')
+const LOG = path.join(os.homedir(), '.dsh-pi', 'pty-stress-rss.log')
 
 const PROMPTS = [
   'run bash: git log --oneline -15, then make a markdown table summarizing each commit in detail',
-  'read packages/ui/cc-tui/package.json and explain every dependency category with markdown headers',
+  'read packages/ui/pi-tui/package.json and explain every dependency category with markdown headers',
   'run bash: git diff HEAD~3 --stat, then analyze the change distribution with a detailed breakdown',
   'explain the rendering pipeline architecture of this TUI in depth, with code examples',
   'run bash: git branch -a, then explain the branch strategy with a mermaid-style ascii diagram',
-  'read packages/ui/cc-tui/src/channel.ts first 100 lines and explain the event flow in detail',
+  'read packages/ui/pi-tui/src/channel.ts first 100 lines and explain the event flow in detail',
   'write a detailed tutorial on how the cordis plugin system works, with examples',
   'run bash: git log --since=yesterday --oneline, then write a detailed changelog in markdown',
 ]
@@ -31,7 +31,7 @@ function totalRss(_rootPid) {
   // (covers the cmd wrapper + node child without tree enumeration).
   try {
     const out = execSync(
-      `powershell -NoProfile -Command "(Get-CimInstance Win32_Process | Where-Object {$_.CommandLine -like '*cc-tui*run.ts*'} | Measure-Object WorkingSetSize -Sum).Sum"`,
+      `powershell -NoProfile -Command "(Get-CimInstance Win32_Process | Where-Object {$_.CommandLine -like '*pi-tui*run.ts*'} | Measure-Object WorkingSetSize -Sum).Sum"`,
       { encoding: 'utf8', timeout: 10000 },
     ).trim()
     return Number(out) || 0
@@ -42,12 +42,12 @@ async function main() {
   fs.mkdirSync(path.dirname(LOG), { recursive: true })
   fs.writeFileSync(LOG, `# pty stress: ${ROUNDS} rounds x ${INTERVAL_SEC}s\n`)
 
-  const runScript = 'packages/ui/cc-tui/scripts/run.ts'
+  const runScript = 'packages/ui/pi-tui/scripts/run.ts'
   // V8-native OOM snapshot via NODE_OPTIONS (avoids cmd quoting hell).
-  const snapDir = path.join(os.homedir(), '.dsh-cc').split('\\').join('/')
+  const snapDir = path.join(os.homedir(), '.dsh-pi').split('\\').join('/')
   const env = {
     ...process.env,
-    DSH_CC_HEAP_WATCH: '1',
+    DSH_PI_HEAP_WATCH: '1',
     NODE_OPTIONS: `--heapsnapshot-near-heap-limit=2 --diagnostic-dir=${snapDir}`,
   }
   const proc = spawn('cmd.exe', ['/c', `node --import tsx/esm ${runScript}`], {
@@ -66,10 +66,10 @@ async function main() {
   const t0 = Date.now()
   await new Promise((r) => {
     const iv = setInterval(() => {
-      if (output.includes('❯') || output.includes('dsh-cc') || Date.now() - t0 > 90000) { clearInterval(iv); r() }
+      if (output.includes('❯') || output.includes('dsh-pi') || Date.now() - t0 > 90000) { clearInterval(iv); r() }
     }, 500)
   })
-  const bootOk = output.includes('❯') || output.includes('dsh-cc')
+  const bootOk = output.includes('❯') || output.includes('dsh-pi')
   console.error(`[stress] boot ${bootOk ? 'OK' : 'TIMEOUT-BAILOUT'} after ${((Date.now() - t0) / 1000).toFixed(0)}s, output=${output.length}B`)
   if (!bootOk) {
     console.error('[stress] TUI did not render — aborting (check heap-watch.log / diagnostic)')

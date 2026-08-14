@@ -65,8 +65,8 @@ by `callId`, never guessed from array position.
 
 When changing `src/ink/` or Yoga, run the CI questionnaire/tool-card regressions
 and the affected scroll, resize, copy-on-select, or PTY harness. Do not print
-diagnostics to an active TUI's stdout; use stderr `CC_TUI_DEBUG` or
-`DSH_CC_RENDER_LOG`.
+diagnostics to an active TUI's stdout; use stderr `PI_TUI_DEBUG` or
+`DSH_PI_RENDER_LOG`.
 
 ## Inline and fullscreen modes
 
@@ -84,17 +84,17 @@ ConPTY.
 
 | Path | Contents |
 | --- | --- |
-| `~/.dsh-cc/sessions.sqlite` | DSH SQLite session events from the profile patch |
-| `~/.dsh-cc/resume.txt` | Recent session ID used by the Windows launcher and exit hint |
-| `~/.dsh-cc/last-used.json` | `/resume` recency metadata |
-| `~/.dsh-cc/theme.json` | Current theme selection |
-| `~/.dsh-cc/themes/` | User theme JSON files |
-| `~/.dsh-cc/working-activity.json` | Activity animation selection |
-| `~/.dsh-cc/agent-preset.json` | Default Agent preset for new sessions |
+| `~/.dsh-pi/sessions.sqlite` | DSH SQLite session events from the profile patch |
+| `~/.dsh-pi/resume.txt` | Recent session ID used by the Windows launcher and exit hint |
+| `~/.dsh-pi/last-used.json` | `/resume` recency metadata |
+| `~/.dsh-pi/theme.json` | Current theme selection |
+| `~/.dsh-pi/themes/` | User theme JSON files |
+| `~/.dsh-pi/working-activity.json` | Activity animation selection |
+| `~/.dsh-pi/agent-preset.json` | Default Agent preset for new sessions |
 
-`DSH_CC_SESSION_ROOT` can override the SQLite path in the profile composition;
+`DSH_PI_SESSION_ROOT` can override the SQLite path in the profile composition;
 when the root `cordis.yml` is launched directly, the same variable overrides
-the JSONL root (default `~/.dsh-cc/sessions/`). Preference files are optional
+the JSONL root (default `~/.dsh-pi/sessions/`). Preference files are optional
 state: malformed or missing files fall back silently rather than preventing
 startup.
 
@@ -142,9 +142,9 @@ visual TUI alone does not describe the effective policy.
 | Goal | Method |
 | --- | --- |
 | Environment and profile | Run `/doctor`, `/config`, and `/permissions` inside the TUI |
-| stderr diagnostics | `CC_TUI_DEBUG=1 dsh --profile cc-tui` |
-| Raw ANSI frames | `DSH_CC_RENDER_LOG=/path/to/render.log dsh --profile cc-tui` |
+| stderr diagnostics | `PI_TUI_DEBUG=1 dsh --profile pi-tui` |
+| Raw ANSI frames | `DSH_PI_RENDER_LOG=/path/to/render.log dsh --profile pi-tui` |
 | Theme regression | `node --import tsx/esm scripts/verify-themes.mjs` |
 
-`DSH_CC_RENDER_LOG` and session exports may contain sensitive content. Redact
+`DSH_PI_RENDER_LOG` and session exports may contain sensitive content. Redact
 them before sharing.

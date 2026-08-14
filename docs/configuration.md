@@ -7,13 +7,13 @@
 通过 npm/profile 机制安装后，用户配置位于：
 
 ```text
-$DSH_HOME/profiles/cc-tui/cordis.patch.yml
+$DSH_HOME/profiles/pi-tui/cordis.patch.yml
 ```
 
 `DSH_HOME` 未设置时通常为 `~/.dsh`。该文件是顶层 YAML 数组，可使用 DSH
 支持的 `!!js` 表达式。
 
-Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-cc-tui` 的包内
+Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-pi-tui` 的包内
 `cordis.patch.yml`，最后再应用用户补丁。用户配置通常通过相同 `id` 覆盖已有行；
 只有确实新增服务时才使用 `insert`。
 
@@ -25,7 +25,7 @@ Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-cc-tui` 的�
 下面是完整的常用覆盖示例：
 
 ```yaml
-- id: cc-tui
+- id: pi-tui
   config:
     provider: deepseek-official
     model: deepseek-v4-flash
@@ -35,8 +35,8 @@ Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-cc-tui` 的�
     activityFrames: claude
     contextBar: true
     fullscreen: false
-    preset: !!js process.env.CC_TUI_PRESET ?? undefined
-    sessionId: !!js process.env.DSH_CC_RESUME_SESSION ?? undefined
+    preset: !!js process.env.PI_TUI_PRESET ?? undefined
+    sessionId: !!js process.env.DSH_PI_RESUME_SESSION ?? undefined
 ```
 
 | 字段 | 默认/来源 | 说明 |
@@ -82,8 +82,8 @@ Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-cc-tui` 的�
 - `/preset <id>` 直接选择；`/preset status` 查看当前状态。
 - 空白会话可以原地切换。已经产生对话的会话遵循官方 blank-only 规则，选择只会
   保存为新默认值，在 `/new` 或下一次启动时生效。
-- 默认值保存在 `~/.dsh-cc/agent-preset.json`。
-- 优先级为：显式 `config.preset` 或 `CC_TUI_PRESET`，然后持久化偏好，最后名册
+- 默认值保存在 `~/.dsh-pi/agent-preset.json`。
+- 优先级为：显式 `config.preset` 或 `PI_TUI_PRESET`，然后持久化偏好，最后名册
   默认值 `standard`。
 - 恢复旧会话时，以该会话日志记录的 preset 为准，不读取当前默认值覆盖它。
 
@@ -91,8 +91,8 @@ Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-cc-tui` 的�
 `agent.cordis.yml`。默认 `DSH_HOME` 下的路径即 `~/.dsh/.agent-presets/`。
 
 从 0.3 起，模型侧工具、plan、compaction、delegation 等由 preset 自己组合。
-Profile 模式不再使用旧的 `CC_TUI_COMPACT_RATIO`、
-`CC_TUI_COMPACT_RETAIN` 或 cc-tui 深度限制；这些策略应在 preset 中配置。
+Profile 模式不再使用旧的 `PI_TUI_COMPACT_RATIO`、
+`PI_TUI_COMPACT_RETAIN` 或 pi-tui 深度限制；这些策略应在 preset 中配置。
 
 ## MCP
 
@@ -131,18 +131,18 @@ Profile 模式不再使用旧的 `CC_TUI_COMPACT_RATIO`、
 | --- | --- |
 | `DEEPSEEK_API_KEY` | DeepSeek 凭证；运行模型的必需项 |
 | `DEEPSEEK_BASE_URL` | 覆盖 DeepSeek 兼容 API 端点 |
-| `CC_TUI_PERSONA` | 覆盖组合注入的 Agent persona |
-| `CC_TUI_PRESET` | 覆盖新会话默认 Agent preset |
-| `CC_TUI_THEME` | 锁定内置或自定义主题，优先于持久化选择 |
-| `CC_TUI_DISABLE_MOUSE` | 在 fullscreen 模式临时关闭鼠标处理 |
-| `DSH_CC_RESUME_SESSION` | 启动时恢复指定会话，通常由启动器设置 |
-| `DSH_CC_SESSION_ROOT` | 覆盖会话持久化位置；profile 安装时是 SQLite 数据库路径，裸 `cordis.yml` 启动时是 JSONL 根目录 |
+| `PI_TUI_PERSONA` | 覆盖组合注入的 Agent persona |
+| `PI_TUI_PRESET` | 覆盖新会话默认 Agent preset |
+| `PI_TUI_THEME` | 锁定内置或自定义主题，优先于持久化选择 |
+| `PI_TUI_DISABLE_MOUSE` | 在 fullscreen 模式临时关闭鼠标处理 |
+| `DSH_PI_RESUME_SESSION` | 启动时恢复指定会话，通常由启动器设置 |
+| `DSH_PI_SESSION_ROOT` | 覆盖会话持久化位置；profile 安装时是 SQLite 数据库路径，裸 `cordis.yml` 启动时是 JSONL 根目录 |
 | `DSH_PERMISSION_MODE` | 非 Windows 平台覆盖 sandbox policy，例如 `workspace-write` 或 `danger-full-access` |
-| `DSH_CC_WORKSPACE` | Windows `dsh-cc.cmd` 采用的工作目录 |
-| `CC_TUI_DEBUG` | 启用写往 stderr 的 cc-tui 调试日志 |
-| `DSH_CC_RENDER_LOG` | 指定文件路径，记录原始 ANSI 渲染帧用于取证 |
+| `DSH_PI_WORKSPACE` | Windows `dsh-pi.cmd` 采用的工作目录 |
+| `PI_TUI_DEBUG` | 启用写往 stderr 的 pi-tui 调试日志 |
+| `DSH_PI_RENDER_LOG` | 指定文件路径，记录原始 ANSI 渲染帧用于取证 |
 
-`DSH_CC_RENDER_LOG` 可能捕获屏幕上可见的提示词、工具参数和输出，不应上传到
+`DSH_PI_RENDER_LOG` 可能捕获屏幕上可见的提示词、工具参数和输出，不应上传到
 公开 issue，除非已经检查并脱敏。
 
 ## 组合约束
@@ -156,9 +156,9 @@ Profile 模式不再使用旧的 `CC_TUI_COMPACT_RATIO`、
 - `cordis.yml` 是裸组合示例，服务拓扑可能与 profile patch 不同。正常安装和用户
   覆盖应以 `cordis.patch.yml` 为准。
 
-`DSH_CC_SESSION_ROOT` 的解释也随组合而变：`dsh --profile cc-tui` 使用本包 patch
-插入的 SQLite 行，默认文件为 `~/.dsh-cc/sessions.sqlite`；直接运行
+`DSH_PI_SESSION_ROOT` 的解释也随组合而变：`dsh --profile pi-tui` 使用本包 patch
+插入的 SQLite 行，默认文件为 `~/.dsh-pi/sessions.sqlite`；直接运行
 `dsh --config cordis.yml` 时，示例挂载的是 JSONL 持久化，默认目录为
-`~/.dsh-cc/sessions/`。两种启动方式不要混用同一个已有数据目录。
+`~/.dsh-pi/sessions/`。两种启动方式不要混用同一个已有数据目录。
 
 权限相关配置与平台差异见[架构与限制](architecture.md#权限与安全边界)。

@@ -10,7 +10,7 @@
   交给 pnpm；pnpm 9 对传递依赖的提升行为不同，profile 里会解析不到
   `dsh-working-activity`，表现为启动后立刻退出且几乎无报错（见 issue #60
   与下方常见问题）。
-- 支持交互输入的终端 TTY。`dsh-cc-tui` 不支持把 stdout 重定向后启动。
+- 支持交互输入的终端 TTY。`dsh-pi-tui` 不支持把 stdout 重定向后启动。
 - `DEEPSEEK_API_KEY`。使用自定义兼容端点时还可设置
   `DEEPSEEK_BASE_URL`。
 
@@ -38,8 +38,8 @@ npm install -g @deepseek-ai/dsh
 npm install -g pnpm
 # 或：corepack enable pnpm
 
-# 为 cc-tui profile 安装插件
-dsh plugin --profile cc-tui add dsh-cc-tui
+# 为 pi-tui profile 安装插件
+dsh plugin --profile pi-tui add dsh-pi-tui
 ```
 
 从仓库检出运行时，也可以执行：
@@ -53,30 +53,30 @@ sh install.sh
 
 ## 安装命令做了什么
 
-首次执行 `dsh plugin --profile cc-tui add dsh-cc-tui` 时，官方 CLI 会：
+首次执行 `dsh plugin --profile pi-tui add dsh-pi-tui` 时，官方 CLI 会：
 
-1. 在 `$DSH_HOME/profiles/cc-tui/` 初始化 profile。未设置 `DSH_HOME` 时，
+1. 在 `$DSH_HOME/profiles/pi-tui/` 初始化 profile。未设置 `DSH_HOME` 时，
    默认根目录通常是 `~/.dsh`。
 2. 让 profile 的第一层 bundle 使用 `@deepseek-ai/dsh-base`。
-3. 在 profile 内通过 pnpm 安装 `dsh-cc-tui`。
+3. 在 profile 内通过 pnpm 安装 `dsh-pi-tui`。
 4. 读取包内 `dsh.bundle.patch` 元数据，将 `cordis.patch.yml` 追加为组合层。
 
 启动时的主要顺序是：
 
 ```text
-dsh-base -> 其他 bundle -> dsh-cc-tui patch -> 用户 profile patch
+dsh-base -> 其他 bundle -> dsh-pi-tui patch -> 用户 profile patch
 ```
 
 base 提供 Agent、模型、会话、文件、Shell、策略和注册表等服务；本插件的 patch
 覆盖或插入 TUI、Agent preset 名册、SQLite 会话持久化与工作状态行。
 
-`dsh-working-activity` 已经是本包依赖，并由 `dsh-cc-tui` 的 patch 自动插入。
+`dsh-working-activity` 已经是本包依赖，并由 `dsh-pi-tui` 的 patch 自动插入。
 不要对同一个 profile 再单独执行 `add dsh-working-activity`，否则可能出现重复行。
 
 ## 启动
 
 ```sh
-dsh --profile cc-tui
+dsh --profile pi-tui
 ```
 
 命令从当前目录启动，因此 Agent 的默认工作区也是当前目录。进入目标项目目录后再
@@ -85,25 +85,25 @@ dsh --profile cc-tui
 Windows 仓库检出还提供：
 
 ```bat
-dsh-cc.cmd
-dsh-cc.cmd --resume
+dsh-pi.cmd
+dsh-pi.cmd --resume
 ```
 
-`--resume` 会读取 `%USERPROFILE%\.dsh-cc\resume.txt`，恢复 TUI 最近选择的
-会话。设置 `DSH_CC_WORKSPACE` 可以覆盖批处理启动器采用的工作目录。
+`--resume` 会读取 `%USERPROFILE%\.dsh-pi\resume.txt`，恢复 TUI 最近选择的
+会话。设置 `DSH_PI_WORKSPACE` 可以覆盖批处理启动器采用的工作目录。
 
 ## 更新到最新版本
 
 项目迭代很快，更新复用安装命令，显式指定 `@latest`：
 
 ```sh
-dsh plugin --profile cc-tui add dsh-cc-tui@latest
+dsh plugin --profile pi-tui add dsh-pi-tui@latest
 ```
 
 - 不带 `@latest` 时 pnpm 会按 profile `package.json` 里已记录的版本范围
   （如 `^0.1.4`）就地解析，可能停留在旧的主线上——这是"重复执行安装命令
   但版本没变"的常见原因。
-- 确认生效：启动横幅右上角显示当前版本（`✦ dsh-cc vX.Y.Z`）。
+- 确认生效：启动横幅右上角显示当前版本（`✦ dsh-pi vX.Y.Z`）。
 - 用户覆盖层 `cordis.patch.yml` 在更新中原样保留；会话数据的存放位置
   可能随版本变化（如 0.3.7 起 `/resume` 改用与 dsh web 共享的 JSONL
   会话库），跨大版本更新后旧会话不在列表属预期，原数据不会被删除。
@@ -113,7 +113,7 @@ dsh plugin --profile cc-tui add dsh-cc-tui@latest
 用户覆盖文件位于：
 
 ```text
-$DSH_HOME/profiles/cc-tui/cordis.patch.yml
+$DSH_HOME/profiles/pi-tui/cordis.patch.yml
 ```
 
 配置一个节点时，`config` 块是整段替换，不是逐字段深合并。复制示例时需要保留
@@ -150,7 +150,7 @@ node --import tsx/esm scripts/repro-toolcards.tsx
 
 ## 常见问题
 
-### `cc-tui requires an interactive terminal`
+### `pi-tui requires an interactive terminal`
 
 stdout 不是 TTY。请直接在终端中启动，不要把主进程输出管道到文件或其他命令。
 
@@ -167,7 +167,7 @@ loader 可解析的位置，模块解析失败导致整棵插件树被回收，T
 
 ```sh
 npm install -g pnpm@latest
-dsh plugin --profile cc-tui add dsh-cc-tui@latest
+dsh plugin --profile pi-tui add dsh-pi-tui@latest
 ```
 
 ### 模型启动失败或提示没有凭证
@@ -183,5 +183,5 @@ dsh plugin --profile cc-tui add dsh-cc-tui@latest
 ### TUI 显示错位或终端退出后状态异常
 
 先运行 `/doctor`，记录终端类型和模式，再参考[交互文档](interaction.md)与
-[架构文档](architecture.md)。渲染问题可使用 `DSH_CC_RENDER_LOG` 采集原始帧，
+[架构文档](architecture.md)。渲染问题可使用 `DSH_PI_RENDER_LOG` 采集原始帧，
 但日志可能包含会话可见内容，应妥善处理。

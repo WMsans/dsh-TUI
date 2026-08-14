@@ -7,7 +7,7 @@
 After an npm/profile installation, user configuration lives at:
 
 ```text
-$DSH_HOME/profiles/cc-tui/cordis.patch.yml
+$DSH_HOME/profiles/pi-tui/cordis.patch.yml
 ```
 
 When `DSH_HOME` is unset, it normally defaults to `~/.dsh`. The file is a
@@ -26,7 +26,7 @@ service.
 A complete common override looks like this:
 
 ```yaml
-- id: cc-tui
+- id: pi-tui
   config:
     provider: deepseek-official
     model: deepseek-v4-flash
@@ -36,8 +36,8 @@ A complete common override looks like this:
     activityFrames: claude
     contextBar: true
     fullscreen: false
-    preset: !!js process.env.CC_TUI_PRESET ?? undefined
-    sessionId: !!js process.env.DSH_CC_RESUME_SESSION ?? undefined
+    preset: !!js process.env.PI_TUI_PRESET ?? undefined
+    sessionId: !!js process.env.DSH_PI_RESUME_SESSION ?? undefined
 ```
 
 | Field | Default/source | Meaning |
@@ -86,8 +86,8 @@ Usage rules:
 - A blank session can switch in place. Once a conversation has started, the
   official blank-only rule stores the choice as the new default for `/new` or
   the next launch.
-- The default is stored in `~/.dsh-cc/agent-preset.json`.
-- Precedence is explicit `config.preset` or `CC_TUI_PRESET`, then persisted
+- The default is stored in `~/.dsh-pi/agent-preset.json`.
+- Precedence is explicit `config.preset` or `PI_TUI_PRESET`, then persisted
   preference, then the roster default `standard`.
 - Resuming a session restores the preset recorded in that session's log and
   does not overwrite it with the current default.
@@ -97,8 +97,8 @@ Place a custom preset at `$DSH_HOME/.agent-presets/<name>/` with an
 `~/.dsh/.agent-presets/`.
 
 Since 0.3, model-side tools, planning, compaction, and delegation are owned by
-the preset. Profile mode no longer uses the old `CC_TUI_COMPACT_RATIO`,
-`CC_TUI_COMPACT_RETAIN`, or cc-tui subagent-depth customization; configure
+the preset. Profile mode no longer uses the old `PI_TUI_COMPACT_RATIO`,
+`PI_TUI_COMPACT_RETAIN`, or pi-tui subagent-depth customization; configure
 those policies in the preset instead.
 
 ## MCP
@@ -139,18 +139,18 @@ for the complete field reference.
 | --- | --- |
 | `DEEPSEEK_API_KEY` | Required DeepSeek credential |
 | `DEEPSEEK_BASE_URL` | Override the compatible DeepSeek API endpoint |
-| `CC_TUI_PERSONA` | Override the Agent persona injected by the composition |
-| `CC_TUI_PRESET` | Override the default Agent preset for new sessions |
-| `CC_TUI_THEME` | Pin a built-in or custom theme ahead of persisted selection |
-| `CC_TUI_DISABLE_MOUSE` | Temporarily disable mouse handling in fullscreen mode |
-| `DSH_CC_RESUME_SESSION` | Resume a session at startup, normally set by a launcher |
-| `DSH_CC_SESSION_ROOT` | Override the session persistence location; the profile uses a SQLite database path, while bare `cordis.yml` uses a JSONL root directory |
+| `PI_TUI_PERSONA` | Override the Agent persona injected by the composition |
+| `PI_TUI_PRESET` | Override the default Agent preset for new sessions |
+| `PI_TUI_THEME` | Pin a built-in or custom theme ahead of persisted selection |
+| `PI_TUI_DISABLE_MOUSE` | Temporarily disable mouse handling in fullscreen mode |
+| `DSH_PI_RESUME_SESSION` | Resume a session at startup, normally set by a launcher |
+| `DSH_PI_SESSION_ROOT` | Override the session persistence location; the profile uses a SQLite database path, while bare `cordis.yml` uses a JSONL root directory |
 | `DSH_PERMISSION_MODE` | Override non-Windows sandbox policy, such as `workspace-write` or `danger-full-access` |
-| `DSH_CC_WORKSPACE` | Working directory used by the Windows `dsh-cc.cmd` launcher |
-| `CC_TUI_DEBUG` | Enable cc-tui diagnostics on stderr |
-| `DSH_CC_RENDER_LOG` | File path for raw ANSI frame capture |
+| `DSH_PI_WORKSPACE` | Working directory used by the Windows `dsh-pi.cmd` launcher |
+| `PI_TUI_DEBUG` | Enable pi-tui diagnostics on stderr |
+| `DSH_PI_RENDER_LOG` | File path for raw ANSI frame capture |
 
-`DSH_CC_RENDER_LOG` may capture visible prompts, tool arguments, and output.
+`DSH_PI_RENDER_LOG` may capture visible prompts, tool arguments, and output.
 Do not attach it to a public issue without reviewing and redacting it.
 
 ## Composition constraints
@@ -167,10 +167,10 @@ Do not attach it to a public issue without reviewing and redacting it.
   topology. Normal installation and user overrides should follow
   `cordis.patch.yml`.
 
-`DSH_CC_SESSION_ROOT` is interpreted by the active composition: `dsh --profile
-cc-tui` uses the SQLite row inserted by this package and defaults to
-`~/.dsh-cc/sessions.sqlite`; direct `dsh --config cordis.yml` uses the example's
-JSONL persistence and defaults to `~/.dsh-cc/sessions/`. Do not point both
+`DSH_PI_SESSION_ROOT` is interpreted by the active composition: `dsh --profile
+pi-tui` uses the SQLite row inserted by this package and defaults to
+`~/.dsh-pi/sessions.sqlite`; direct `dsh --config cordis.yml` uses the example's
+JSONL persistence and defaults to `~/.dsh-pi/sessions/`. Do not point both
 startup modes at the same existing data directory.
 
 See [Architecture and limitations](architecture.en.md#permissions-and-security-boundary)

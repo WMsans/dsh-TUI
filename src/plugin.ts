@@ -34,14 +34,14 @@ import { render, ThemeProvider, AlternateScreen } from './ui.js'
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
   if (!process.stdout.isTTY) {
-    throw new Error('cc-tui requires an interactive terminal (stdout must be a TTY).')
+    throw new Error('pi-tui requires an interactive terminal (stdout must be a TTY).')
   }
 
-  // UI language resolution: CC_TUI_LANG env var wins, then cordis.yml
+  // UI language resolution: PI_TUI_LANG env var wins, then cordis.yml
   // `lang`, then the persisted `/lang` choice, then `zh`. Must settle
   // before the first render so every module resolves strings in the same
   // language.
-  const envLang = process.env.CC_TUI_LANG
+  const envLang = process.env.PI_TUI_LANG
   setLang(isLang(envLang) ? envLang : isLang(config.lang) ? config.lang : resolveStartupLang())
 
   // /update restart verification: the pre-update process stamps the version
@@ -50,19 +50,19 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // lag, cached manifest, wrong profile). Say so instead of silently
   // pretending the update landed.
   {
-    const updatedFrom = process.env.DSH_CC_UPDATED_FROM
+    const updatedFrom = process.env.DSH_PI_UPDATED_FROM
     if (updatedFrom !== undefined) {
       // Assigning undefined would stringify to "undefined" and leak the
       // marker into every child process; remove it for real.
-      delete process.env.DSH_CC_UPDATED_FROM
+      delete process.env.DSH_PI_UPDATED_FROM
       const now = installedTuiVersion()
       if (now === undefined || !isVersionNewer(now, updatedFrom)) {
         ctx.logger.warn(
-          `cc-tui: /update restarted but the version did not advance (still ${now ?? 'unknown'}, was ${updatedFrom})`,
+          `pi-tui: /update restarted but the version did not advance (still ${now ?? 'unknown'}, was ${updatedFrom})`,
         )
         if (process.stderr.isTTY) {
           process.stderr.write(
-            `\ncc-tui: 更新后版本未变化（仍为 ${now ?? 'unknown'}，原为 ${updatedFrom}）；` +
+            `\npi-tui: 更新后版本未变化（仍为 ${now ?? 'unknown'}，原为 ${updatedFrom}）；` +
               `可能是镜像 registry 未同步，请稍后重试或检查 registry 配置。\n`,
           )
         }
@@ -212,23 +212,23 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
         // A success code + resume hint here would tell wrappers/CI the
         // session ended cleanly while the TUI actually crashed.
         const message = error instanceof Error ? error.message : String(error)
-        ctx.logger.error(`cc-tui: exit after error: ${message}`)
+        ctx.logger.error(`pi-tui: exit after error: ${message}`)
         if (process.stderr.isTTY) {
-          process.stderr.write(`\ncc-tui crashed: ${message}\n`)
+          process.stderr.write(`\npi-tui crashed: ${message}\n`)
         }
         disposeRootAndExit(ctx, 1)
         return
       }
       if (updateRequested) {
         if (process.stdout.isTTY) {
-          process.stdout.write('\nUpdating dsh-cc-tui and restarting…\n')
+          process.stdout.write('\nUpdating dsh-pi-tui and restarting…\n')
         }
         disposeRootAndThen(ctx, () => {
           // updateRequested only flips when onUpdate exists, which itself
           // requires a resolved profile — narrow for the call below.
           const updateProfile = profile
           if (updateProfile === undefined) {
-            process.stderr.write('\ncc-tui update aborted: no dsh profile resolved.\n')
+            process.stderr.write('\npi-tui update aborted: no dsh profile resolved.\n')
             process.exit(1)
           }
           void updateTuiAndRestart(channel.agentId, updateProfile).then(
@@ -238,7 +238,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
                 // resume.txt was already written. A bare non-zero exit would
                 // drop the user into a shell with no way back in.
                 process.stderr.write(
-                  `\ncc-tui update failed (exit ${updateCode}). Your session is preserved — resume with:\n` +
+                  `\npi-tui update failed (exit ${updateCode}). Your session is preserved — resume with:\n` +
                     `${resumeCommand(profile, channel.agentId)}\n\n`,
                 )
               }
@@ -247,7 +247,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
             updateError => {
               const message = updateError instanceof Error ? updateError.message : String(updateError)
               process.stderr.write(
-                `\ncc-tui update failed: ${message}. Your session is preserved — resume with:\n` +
+                `\npi-tui update failed: ${message}. Your session is preserved — resume with:\n` +
                   `${resumeCommand(profile, channel.agentId)}\n\n`,
               )
               process.exit(1)
@@ -331,7 +331,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
 }
 
 /**
- * Attach to an existing agent, resume a persisted session (`dsh-cc --resume`
+ * Attach to an existing agent, resume a persisted session (`dsh-pi --resume`
  * feeds the id through `config.sessionId`), or create a fresh one. Resume
  * goes through the DSH persistence seam (`ctx.agents.resume` reads the
  * session log written by dsh-session-persistence-jsonl); a missing artifact
@@ -393,7 +393,7 @@ async function resolveAgent(
       // No artifact (first run / cleared storage) or persistence not
       // mounted: fall through to a fresh session, but stay loud in the log.
       ctx.logger.warn(
-        `cc-tui: resume of "${requestedSessionId}" failed: ${error instanceof Error ? error.message : String(error)}`,
+        `pi-tui: resume of "${requestedSessionId}" failed: ${error instanceof Error ? error.message : String(error)}`,
       )
     }
   }
@@ -410,7 +410,7 @@ async function resolveAgent(
   const { route, rejected } = await validateModelRoute(llm, startupRoute)
   if (rejected !== undefined) {
     ctx.logger.warn(
-      `cc-tui: model route ${rejected.provider}/${rejected.model} is not advertised by provider "${rejected.provider}"; falling back to ${route.provider}/${route.model}`,
+      `pi-tui: model route ${rejected.provider}/${rejected.model} is not advertised by provider "${rejected.provider}"; falling back to ${route.provider}/${route.model}`,
     )
   }
   const created = await ctx.agents.create({
@@ -427,7 +427,7 @@ async function resolveAgent(
     // the worst outcome for a misconfigured leaf (unknown provider/model).
     const message = error instanceof Error ? error.message : String(error)
     throw new Error(
-      `cc-tui: failed to create agent (provider=${route.provider}, model=${route.model}): ${message}`,
+      `pi-tui: failed to create agent (provider=${route.provider}, model=${route.model}): ${message}`,
     )
   })
   return { agent: created.agent, handle: created, agentPreset: composed.agentPreset, route }
@@ -476,16 +476,16 @@ function disposeRootAndExit(ctx: Context, code: number): void {
 
 /**
  * The real way back into a session after the TUI process is gone. The
- * package ships no `dsh-cc` bin — resuming means feeding the session id
- * through `DSH_CC_RESUME_SESSION` (what cordis.patch.yml's `sessionId` reads)
- * and booting the same profile; on Windows the repo's dsh-cc.cmd wrapper
- * does this via --resume + ~/.dsh-cc/resume.txt.
+ * package ships no `dsh-pi` bin — resuming means feeding the session id
+ * through `DSH_PI_RESUME_SESSION` (what cordis.patch.yml's `sessionId` reads)
+ * and booting the same profile; on Windows the repo's dsh-pi.cmd wrapper
+ * does this via --resume + ~/.dsh-pi/resume.txt.
  */
 function resumeCommand(profile: string | undefined, sessionId: string): string {
   const boot = profile === undefined ? 'dsh --config cordis.yml' : `dsh --profile ${profile}`
   return process.platform === 'win32'
-    ? `dsh-cc --resume ${sessionId}`
-    : `DSH_CC_RESUME_SESSION=${sessionId} ${boot}`
+    ? `dsh-pi --resume ${sessionId}`
+    : `DSH_PI_RESUME_SESSION=${sessionId} ${boot}`
 }
 
 /**

@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/dsh-cc-tui"><img alt="npm" src="https://img.shields.io/npm/v/dsh-cc-tui?style=flat-square&color=4b6fff"></a>
+  <a href="https://www.npmjs.com/package/dsh-pi-tui"><img alt="npm" src="https://img.shields.io/npm/v/dsh-pi-tui?style=flat-square&color=4b6fff"></a>
   <a href="https://github.com/ccch1mneyyy/dsh-TUI/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ccch1mneyyy/dsh-TUI/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-263146?style=flat-square"></a>
   <img alt="Public beta" src="https://img.shields.io/badge/status-public%20beta-7da1de?style=flat-square">
@@ -25,7 +25,7 @@
 本插件被 **DeepSeek Harness 官方公众号** 推文收录，作为"内测用户精选插件"展示：
 
 <p align="center">
-  <img src="screenshots/wechat-official.png" alt="DeepSeek Harness 官方公众号推文收录 dsh-cc-tui" width="560">
+  <img src="screenshots/wechat-official.png" alt="DeepSeek Harness 官方公众号推文收录 dsh-pi-tui" width="560">
 </p>
 
 ## 核心能力
@@ -60,13 +60,13 @@ npm install -g @deepseek-ai/dsh
 # 2. 装入本插件（仓库根目录 install.sh 已封装这条命令，含 pnpm 预检）
 sh install.sh
 # 或手工执行：
-dsh plugin --profile cc-tui add dsh-cc-tui
+dsh plugin --profile pi-tui add dsh-pi-tui
 
 # 3. 启动
-dsh --profile cc-tui
+dsh --profile pi-tui
 ```
 
-Windows 也可用仓库里的 `dsh-cc.cmd`（等价，且 `--resume` 恢复上次会话）。
+Windows 也可用仓库里的 `dsh-pi.cmd`（等价，且 `--resume` 恢复上次会话）。
 
 TUI 启动后会在后台检查 npm 是否有新版本；发现更新时会提示，输入 `/update`
 即可自动更新并重启恢复当前会话。
@@ -137,11 +137,11 @@ TUI 启动后会在后台检查 npm 是否有新版本；发现更新时会提�
 
 - **Agent preset**：四种官方 Agent 模式（`standard` / `code` / `minimal` / `cordis`），
   `/preset` 切换；已产生对话的会话不可切换，空白会话立即生效。默认 preset 持久化
-  在 `~/.dsh-cc/agent-preset.json`；`/model` 的选择持久化在 `~/.dsh-cc/model.json`。
+  在 `~/.dsh-pi/agent-preset.json`；`/model` 的选择持久化在 `~/.dsh-pi/model.json`。
   详见[配置参考](docs/configuration.md#agent-preset)。
 - **自定义主题**：`/theme` 选择器（内置 `light` / `dark` / `dark-ansi`），也支持
-  `~/.dsh-cc/themes/<名字>.json` 自定义主题，选中即热切换并持久化；
-  `CC_TUI_THEME` 环境变量 > 持久化选择 > OSC 11 终端背景自动检测。
+  `~/.dsh-pi/themes/<名字>.json` 自定义主题，选中即热切换并持久化；
+  `PI_TUI_THEME` 环境变量 > 持久化选择 > OSC 11 终端背景自动检测。
   详见[主题系统](docs/themes.md)。
 - **MCP**：通过 `@deepseek-ai/dsh-mcp-client` 挂载服务器，工具以
   `mcp__<服务器>__<工具>` 注册；`/mcp` 查看连接状态。
@@ -186,7 +186,7 @@ compaction 和持久化继续由 DSH 服务拥有。更详细的模块边界与�
 - 注入上下文（plugin source 内容）未做独立展示，随系统提示词并入进度条统计。
 - `/model` 实时切换走"会话 fork 续聊"（DSH 无原位换模型 API）：历史原样保留，
   新会话路由到新模型，旧会话仍留在 `/resume` 列表里；选择写入
-  `~/.dsh-cc/model.json`，重启与 `/new` 均沿用。
+  `~/.dsh-pi/model.json`，重启与 `/new` 均沿用。
 - `Ctrl+V` 读剪贴板依赖 PowerShell `Get-Clipboard`：剪贴板被其他进程短暂锁定
   时自动重试，持续锁定时静默放弃。
 - 退出时以进程退出收尾，不等待 agent 异步落盘（持久化由 persistence 插件兜底）。

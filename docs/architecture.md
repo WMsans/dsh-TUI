@@ -59,7 +59,7 @@ Channel 只保留适合当前 TUI 的投影。长会话超过窗口后，旧行�
 
 改动 `src/ink/` 或 Yoga 时，至少运行 CI 的问卷/工具卡回归，并按影响范围运行
 scroll、resize、copy-on-select 或 PTY 脚本。不要用普通 `console.log` 向活动 TUI 的
-stdout 打印诊断；使用 stderr 的 `CC_TUI_DEBUG` 或 `DSH_CC_RENDER_LOG`。
+stdout 打印诊断；使用 stderr 的 `PI_TUI_DEBUG` 或 `DSH_PI_RENDER_LOG`。
 
 ## Inline 与 fullscreen
 
@@ -74,16 +74,16 @@ stdout 打印诊断；使用 stderr 的 `CC_TUI_DEBUG` 或 `DSH_CC_RENDER_LOG`�
 
 | 路径 | 内容 |
 | --- | --- |
-| `~/.dsh-cc/sessions.sqlite` | profile patch 默认的 DSH SQLite 会话事件 |
-| `~/.dsh-cc/resume.txt` | Windows 启动器和退出提示使用的最近 session ID |
-| `~/.dsh-cc/last-used.json` | `/resume` 最近使用排序元数据 |
-| `~/.dsh-cc/theme.json` | 当前主题选择 |
-| `~/.dsh-cc/themes/` | 用户自定义主题 JSON |
-| `~/.dsh-cc/working-activity.json` | 工作状态动画选择 |
-| `~/.dsh-cc/agent-preset.json` | 新会话默认 Agent preset |
+| `~/.dsh-pi/sessions.sqlite` | profile patch 默认的 DSH SQLite 会话事件 |
+| `~/.dsh-pi/resume.txt` | Windows 启动器和退出提示使用的最近 session ID |
+| `~/.dsh-pi/last-used.json` | `/resume` 最近使用排序元数据 |
+| `~/.dsh-pi/theme.json` | 当前主题选择 |
+| `~/.dsh-pi/themes/` | 用户自定义主题 JSON |
+| `~/.dsh-pi/working-activity.json` | 工作状态动画选择 |
+| `~/.dsh-pi/agent-preset.json` | 新会话默认 Agent preset |
 
-profile 可通过 `DSH_CC_SESSION_ROOT` 改写 SQLite 路径；直接运行根目录的
-`cordis.yml` 时，该变量改写的是 JSONL 根目录（默认 `~/.dsh-cc/sessions/`）。
+profile 可通过 `DSH_PI_SESSION_ROOT` 改写 SQLite 路径；直接运行根目录的
+`cordis.yml` 时，该变量改写的是 JSONL 根目录（默认 `~/.dsh-pi/sessions/`）。
 偏好文件是可选状态：损坏或缺失时回退，不应阻止 TUI 启动。
 
 ## 权限与安全边界
@@ -120,8 +120,8 @@ profile 可通过 `DSH_CC_SESSION_ROOT` 改写 SQLite 路径；直接运行根�
 | 目的 | 方式 |
 | --- | --- |
 | 环境与 profile | TUI 内运行 `/doctor`、`/config`、`/permissions` |
-| stderr 调试 | `CC_TUI_DEBUG=1 dsh --profile cc-tui` |
-| 原始 ANSI 帧 | `DSH_CC_RENDER_LOG=/path/to/render.log dsh --profile cc-tui` |
+| stderr 调试 | `PI_TUI_DEBUG=1 dsh --profile pi-tui` |
+| 原始 ANSI 帧 | `DSH_PI_RENDER_LOG=/path/to/render.log dsh --profile pi-tui` |
 | 主题回归 | `node --import tsx/esm scripts/verify-themes.mjs` |
 
-`DSH_CC_RENDER_LOG` 和会话导出可能包含敏感内容，分享前必须脱敏。
+`DSH_PI_RENDER_LOG` 和会话导出可能包含敏感内容，分享前必须脱敏。

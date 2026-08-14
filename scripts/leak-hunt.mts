@@ -1,5 +1,5 @@
 /**
- * leak-hunt.mts — reproduce the dsh-cc long-session heap growth.
+ * leak-hunt.mts — reproduce the dsh-pi long-session heap growth.
  *
  * Two phases:
  *   A) core runtime only (agent-loop + session, no channel/TUI)
@@ -9,7 +9,7 @@
  * (with --expose-gc, forces GC before sampling). Linear growth = leak.
  *
  * Usage:
- *   node --expose-gc --import tsx/esm packages/ui/cc-tui/scripts/leak-hunt.mts [phase] [rounds]
+ *   node --expose-gc --import tsx/esm packages/ui/pi-tui/scripts/leak-hunt.mts [phase] [rounds]
  */
 import { resolve, join } from 'node:path'
 import { homedir } from 'node:os'
@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import v8 from 'node:v8'
 
-process.env.DSH_HOME = resolve(homedir(), '.dsh-cc')
+process.env.DSH_HOME = resolve(homedir(), '.dsh-pi')
 const workspace = resolve(import.meta.dirname, '../../../..')
 const dshHome = process.env.DSH_HOME
 const phase = process.argv[2] ?? 'A'
@@ -37,14 +37,14 @@ const { createUserMessage } = await import('@deepseek-ai/dsh-llm')
 const patches = [
   ...loadOverlayPatches('dsh', resolve(workspace, 'packages/bundle/base/cordis.patch.yml')),
   ...loadOverlayPatches('dsh', resolve(workspace, 'packages/activity/working-activity/cordis.patch.yml')),
-  ...loadOverlayPatches('dsh', resolve(workspace, 'packages/ui/cc-tui/cordis.patch.yml')),
-  { id: 'cc-tui', disabled: true },
+  ...loadOverlayPatches('dsh', resolve(workspace, 'packages/ui/pi-tui/cordis.patch.yml')),
+  { id: 'pi-tui', disabled: true },
 ]
 healProfilesModuleFallback(resolve(workspace, 'apps/cli/package.json'))
-writeFileSync(join(dshHome, 'profiles/cc-tui/cordis.yml'), '[]\n')
+writeFileSync(join(dshHome, 'profiles/pi-tui/cordis.yml'), '[]\n')
 
 console.error(`[leak] phase=${phase} rounds=${ROUNDS} booting...`)
-const ctx = await boot('dsh', join(dshHome, 'profiles/cc-tui/cordis.yml'), patches, async () => {})
+const ctx = await boot('dsh', join(dshHome, 'profiles/pi-tui/cordis.yml'), patches, async () => {})
 const agents = ctx.get('agents')
 
 const snapshotDir = join(dshHome, 'leak-snapshots')

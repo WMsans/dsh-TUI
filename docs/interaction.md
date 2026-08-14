@@ -76,7 +76,7 @@ Bracketed paste（右键或终端原生粘贴）会原样插入，包括换行�
 `/resume` 显示当前工作目录下最近使用的可恢复会话。标题取第一条用户消息，列表
 按最近使用时间排序。确认后会切换 Agent 并回放持久化事件。
 
-Windows `dsh-cc.cmd --resume` 使用 `~/.dsh-cc/resume.txt` 中最后选择的会话 ID。
+Windows `dsh-pi.cmd --resume` 使用 `~/.dsh-pi/resume.txt` 中最后选择的会话 ID。
 
 ### Rewind
 
@@ -109,7 +109,7 @@ Windows `dsh-cc.cmd --resume` 使用 `~/.dsh-cc/resume.txt` 中最后选择的�
 | `Esc` | 取消正在进行的拖拽，不复制 |
 
 复制优先使用 OSC 52；本地终端可回退到 `wl-copy`、`xclip` 或 `xsel`，tmux 使用
-`load-buffer -w`。设置 `CC_TUI_DISABLE_MOUSE=1` 可临时关闭 fullscreen 鼠标。
+`load-buffer -w`。设置 `PI_TUI_DISABLE_MOUSE=1` 可临时关闭 fullscreen 鼠标。
 
 ## `ask_user_question` 问卷
 
@@ -151,7 +151,7 @@ transcript。
 - 启动后会后台检查 npm 新版本；发现更新时会提示。检测遵循 npm registry
   配置（`NPM_CONFIG_REGISTRY` 或 `~/.npmrc`），镜像源用户看到的就是安装源
   的最新版。`/update` 更新已安装的
-  `dsh-cc-tui`，然后自动重启并恢复当前会话；当前回合运行时需等待完成。
+  `dsh-pi-tui`，然后自动重启并恢复当前会话；当前回合运行时需等待完成。
   仅在 `dsh --profile <name>` 启动时可用（源码运行等场景会提示不可用）；
   已是最新版时直接提示，不会重启。
 - `/plan [off|message]` 与 `/goal ...` 由 DSH 命令插件处理并写入会话事件。

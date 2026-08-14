@@ -60,7 +60,7 @@ function capitalize(text: string): string {
 /**
  * CC's built-in skill commands, driven through the DSH skill system: each
  * submits an activation prompt the model resolves via its skill catalog/load
- * tools (the corresponding SKILL.md ships under ~/.dsh/skills with dsh-cc).
+ * tools (the corresponding SKILL.md ships under ~/.dsh/skills with dsh-pi).
  */
 // i18n keys, not resolved strings: module scope evaluates before apply()'s
 // setLang, so t() must run at the call site to follow the active language.
@@ -157,7 +157,7 @@ export function Chat({
   const [presetPickerOpen, setPresetPickerOpen] = React.useState(false)
   const [presetOptions, setPresetOptions] = React.useState<readonly PresetOption[]>([])
   const [presetIndex, setPresetIndex] = React.useState(0)
-  /** `/theme` color-theme picker (built-ins + ~/.dsh-cc/themes user themes). */
+  /** `/theme` color-theme picker (built-ins + ~/.dsh-pi/themes user themes). */
   const [themePickerOpen, setThemePickerOpen] = React.useState(false)
   const [themeIndex, setThemeIndex] = React.useState(0)
   const [themeName, setTheme] = useTheme()
@@ -255,9 +255,9 @@ export function Chat({
   const thinkingStatus = useThinkingStatus(channel.spinnerMode === 'thinking')
 
   // Terminal tab title (ported from CC's AnimatedTerminalTitle): the session
-  // title when set, else "dsh-cc"; a `⠂/⠐` spinner prefix while a turn is
+  // title when set, else "dsh-pi"; a `⠂/⠐` spinner prefix while a turn is
   // working (960ms cadence, only while the terminal is focused), a static
-  // `✦` otherwise. cc-tui brands the idle prefix with the DeepSeek whale.
+  // `✦` otherwise. pi-tui brands the idle prefix with the DeepSeek whale.
   const [titleFrame, setTitleFrame] = React.useState(0)
   const terminalFocused = useTerminalFocus()
   // Mouse text selection auto-copy (CC's copy-on-select): active only in
@@ -297,7 +297,7 @@ export function Chat({
         // opens the interactive indicator picker; `/activity frames <name>`
         // switches directly; `/activity frames` lists presets; `/activity
         // status` shows the current choice. The choice persists to
-        // ~/.dsh-cc/working-activity.json and survives restarts.
+        // ~/.dsh-pi/working-activity.json and survives restarts.
         const parts = rawInput.trim().split(/\s+/).filter(Boolean)
         if (parts[0] === 'status') {
           setHelpOpen(false)
@@ -338,7 +338,7 @@ export function Chat({
         // switches directly; `/preset status` shows the current choice. A
         // blank session swaps composition in place (official blank-only
         // rule); a started session is locked and the choice persists as the
-        // default for future sessions (~/.dsh-cc/agent-preset.json).
+        // default for future sessions (~/.dsh-pi/agent-preset.json).
         const parts = rawInput.trim().split(/\s+/).filter(Boolean)
         if (parts[0] === 'status') {
           setHelpOpen(false)
@@ -371,8 +371,8 @@ export function Chat({
       }
       case 'lang': {
         // `/lang` shows the current UI language, `/lang en|zh` switches
-        // (hot-swap, persisted to ~/.dsh-cc/lang.json). Precedence on next
-        // launch: CC_TUI_LANG > cordis.yml `lang` > the persisted choice.
+        // (hot-swap, persisted to ~/.dsh-pi/lang.json). Precedence on next
+        // launch: PI_TUI_LANG > cordis.yml `lang` > the persisted choice.
         const parts = rawInput.trim().split(/\s+/).filter(Boolean)
         if (parts[0] === 'status') {
           setHelpOpen(false)
@@ -407,10 +407,10 @@ export function Chat({
       }
       case 'theme': {
         // Bare `/theme` opens the interactive color picker (built-in
-        // palettes + user themes from ~/.dsh-cc/themes); `/theme <name>`
+        // palettes + user themes from ~/.dsh-pi/themes); `/theme <name>`
         // switches directly; `/theme status` shows the current choice.
-        // Selection persists to ~/.dsh-cc/theme.json and hot swaps via the
-        // ThemeProvider setter (CC_TUI_THEME still wins on next launch).
+        // Selection persists to ~/.dsh-pi/theme.json and hot swaps via the
+        // ThemeProvider setter (PI_TUI_THEME still wins on next launch).
         const parts = rawInput.trim().split(/\s+/).filter(Boolean)
         if (parts[0] === 'status') {
           setHelpOpen(false)
@@ -561,8 +561,8 @@ export function Chat({
       case 'config': {
         const userHome = process.env.USERPROFILE ?? ''
         const lines = [
-          t('doctor-example-config', { path: `${channel.cwd}/examples/cc-tui-agent/cordis.yml` }),
-          t('doctor-user-config', { path: `${userHome}\\.dsh-cc\\cordis.yml` }),
+          t('doctor-example-config', { path: `${channel.cwd}/examples/pi-tui-agent/cordis.yml` }),
+          t('doctor-user-config', { path: `${userHome}\\.dsh-pi\\cordis.yml` }),
           '',
           t('doctor-launch-hint'),
           t('doctor-route-hint'),

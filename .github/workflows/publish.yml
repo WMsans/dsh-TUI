@@ -1,7 +1,7 @@
 name: Publish
 
 # 发版入口：推送 v* 标签（git tag v0.3.4 && git push origin v0.3.4）。
-# 需要在仓库 Secrets 配置 NPM_TOKEN（对 dsh-cc-tui 有 write 权限的
+# 需要在仓库 Secrets 配置 NPM_TOKEN（对 dsh-pi-tui 有 write 权限的
 # granular token）。标签版本号必须与 package.json 的 version 一致。
 on:
   push:
