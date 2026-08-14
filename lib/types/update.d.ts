@@ -56,14 +56,14 @@ export declare function checkForTuiUpdate(): Promise<TuiUpdateInfo | undefined>;
 /** cmd.exe joins spawn arguments with spaces; quote anything that could split. */
 export declare function shellQuote(args: readonly string[]): string[];
 /**
- * Update the installed cc-tui package and restart the same launcher while
+ * Update the installed pi-tui package and restart the same launcher while
  * preserving the active session. The TUI must already be unmounted before
  * this is called so pnpm output cannot corrupt the rendered terminal frame.
  *
  * `--latest` is required: `pnpm add` writes a caret range into the profile
  * manifest, and a plain `pnpm update` stays inside that range — with this
  * project's minor-per-release cadence the TUI would restart unchanged while
- * reporting success. The restart carries `DSH_CC_UPDATED_FROM` so the new
+ * reporting success. The restart carries `DSH_PI_UPDATED_FROM` so the new
  * process can warn when the version did not actually move (e.g. a mirror
  * registry still serving the old `latest`).
  *

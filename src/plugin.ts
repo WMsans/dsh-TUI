@@ -3,14 +3,12 @@ import React from 'react'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
 import UserQuestionService from '@deepseek-ai/dsh-user-questions'
-import * as toolAskUser from '@deepseek-ai/dsh-tool-ask-user'
 import type { Context } from '@deepseek-ai/cordis'
 import { Config } from './index.js'
 import { createChannel } from './channel.js'
 import { createChildStderrReporter, installChildStderrGuard } from './childStderr.js'
 import { logForDebugging } from './utils/debug.js'
 import { QuestionStore } from './questions.js'
-import { registerPackagedSkills } from './packaged-skills.js'
 import { readActivityFrames } from './activityPrefs.js'
 import { readModelPref } from './modelPrefs.js'
 import { explicitModelRoute, recordedModelRoute, resolveModelRoute, validateModelRoute } from './modelRoute.js'
@@ -70,21 +68,13 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     }
   }
 
-  // DSH user-interaction seam: the model's ask_user_question tool parks on
-  // the userInteraction service until a UI provider answers. Mount the
-  // service when the composition doesn't (the official dsh-base
-  // user-interaction config row does; a bare plugin mount creates it on
-  // this context), expose the model-facing tool, and register this TUI's
-  // questionnaire as the provider. All three must be in place before the
-  // agent is resolved so the per-step tool assembly includes
-  // ask_user_question. Optional-service access goes through `ctx.get`, not
-  // the inject proxy.
+  // DSH user-interaction seam: the model-facing ask_user_question tool is
+  // mounted by the selected agent preset (standard/code/cordis), never
+  // globally by the TUI. The UI-side provider below answers questions when
+  // such a tool call arrives. Create the service defensively when no
+  // composition provides it; optional-service access goes through `ctx.get`.
   const userQuestions = ctx.get('userQuestions') ?? new UserQuestionService(ctx)
-  ctx.plugin(toolAskUser)
   const questionStore = new QuestionStore()
-  // Packaged skills (/audit, /bug, …): contribute them through the host's
-  // skill registry so they resolve with zero manual copying.
-  registerPackagedSkills(ctx)
   userQuestions.registerProvider({
     ask: request => questionStore.ask(request),
   })
@@ -482,7 +472,7 @@ function disposeRootAndExit(ctx: Context, code: number): void {
  * does this via --resume + ~/.dsh-pi/resume.txt.
  */
 function resumeCommand(profile: string | undefined, sessionId: string): string {
-  const boot = profile === undefined ? 'dsh --config cordis.yml' : `dsh --profile ${profile}`
+  const boot = profile === undefined ? 'dsh --profile <your-profile>' : `dsh --profile ${profile}`
   return process.platform === 'win32'
     ? `dsh-pi --resume ${sessionId}`
     : `DSH_PI_RESUME_SESSION=${sessionId} ${boot}`
