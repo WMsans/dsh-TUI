@@ -19,6 +19,7 @@ const patterns = [
   { re: /packaged-skills/g, label: 'packaged-skills' },
   { re: /SKILL_PROMPTS/g, label: 'SKILL_PROMPTS' },
   { re: /skill-audit-prompt/g, label: 'skill-audit-prompt' },
+  { re: /toolAskUser|dsh-tool-ask-user/gi, label: 'toolAskUser / dsh-tool-ask-user' },
   { re: /dsh-cc\.cmd/g, label: 'dsh-cc.cmd' },
   { re: /PI_TUI_PERSONA/g, label: 'PI_TUI_PERSONA (persona seam must be removed)' },
 ]
@@ -31,7 +32,8 @@ for (const file of files) {
   let text
   try {
     text = readFileSync(new URL(file, root), 'utf8')
-  } catch {
+  } catch (err) {
+    errors.push(`${file}: unreadable (${err.code})`)
     continue
   }
   for (const { re, label } of patterns) {
@@ -43,7 +45,7 @@ for (const file of files) {
 
 const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
 if (pkg.name !== 'dsh-pi-tui') errors.push('package.json: name must be dsh-pi-tui')
-if (!Array.isArray(pkg.files) || pkg.files.includes('cordis.yml') || pkg.files.includes('skills')) {
+if (JSON.stringify(pkg.files) !== '["lib","cordis.patch.yml"]') {
   errors.push('package.json: files must be ["lib", "cordis.patch.yml"]')
 }
 if (pkg.exports?.['./cordis.yml'] !== undefined) errors.push('package.json: remove ./cordis.yml export')
@@ -51,8 +53,10 @@ if (pkg.dependencies?.['@deepseek-ai/dsh-tool-ask-user'] !== undefined) {
   errors.push('package.json: remove unused @deepseek-ai/dsh-tool-ask-user dependency')
 }
 if (files.includes('cordis.yml')) errors.push('tracked file cordis.yml must be deleted')
-if (files.includes('skills/audit/SKILL.md')) errors.push('tracked skills/ directory must be deleted')
+if (files.some(f => f.startsWith('skills/'))) errors.push('tracked skills/ directory must be deleted')
+if (files.includes('src/packaged-skills.ts')) errors.push('tracked file src/packaged-skills.ts must be deleted')
 if (files.includes('dsh-cc.cmd')) errors.push('tracked dsh-cc.cmd must be renamed to dsh-pi.cmd')
+if (!files.includes('dsh-pi.cmd')) errors.push('tracked dsh-pi.cmd must exist (renamed from dsh-cc.cmd)')
 
 if (errors.length > 0) {
   console.error('pi-tui minimalism verification failed:')
