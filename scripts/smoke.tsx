@@ -64,6 +64,8 @@ const channel = {
         argsFull: '{"command":"ls"}',
         status: 'ok',
         resultText: 'src\nlib',
+        startedAt: Date.parse('2026-01-02T03:04:06Z'),
+        durationMs: 1500,
       },
     },
     { id: 3, kind: 'reasoning', text: 'the user said hello, I should greet back', streaming: false },
