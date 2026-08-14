@@ -11,12 +11,6 @@
 
 # ── surface-specific values over the dsh-base layer ─────────────────────────
 
-# The pi-tui deployment persona; PI_TUI_PERSONA overrides the coding-agent
-# default (the base persona is empty).
-- id: system-prompt
-  config:
-    persona: !!js process.env.PI_TUI_PERSONA ?? 'You are a coding agent.'
-
 # The native DeepSeek adapter, pinned to the harness defaults: full thinking
 # at max effort, key and base URL from the launching environment. The base
 # entry defers both to the `llm-deepseek:` settings section; the settings
@@ -58,7 +52,7 @@
 
 # compaction lives in the preset's own isolate realm (standard/code/cordis
 # carry `compaction-basic` with package defaults; minimal has none). The
-# PI_TUI_COMPACT_RATIO/PI_TUI_COMPACT_RETAIN tunables retired with this host
+# The old compact-ratio tunables retired with this host
 # row — preset compositions own their compaction config.
 - id: compaction-basic
   disabled: true
@@ -154,7 +148,7 @@
 # (mounted before this layer); do not insert it again — the include patch
 # semantics would create a duplicate row. pi-tui defensively creates the
 # service on its own context when no composition provides it (bare
-# `dsh --config cordis.yml` boots), then mounts the model-facing
+# boots without the bundle patch), then mounts the model-facing
 # ask_user_question tool and registers the questionnaire provider on
 # `ctx.userQuestions`.
 
@@ -165,7 +159,7 @@
     # directory (standard/code/minimal/cordis, system trust) onto this row
     # whenever a composition carries it, and the roster itself appends the
     # user-authored `$DSH_HOME/.agent-presets` root. A boot that never reached
-    # profile-boot (bare `dsh --config cordis.yml`) leaves the roster empty;
+    # profile-boot (a boot that never applies the bundle patch) leaves the roster empty;
     # the TUI then keeps its pre-presets behavior (see presets.ts).
     - id: agent-presets
       name: '@deepseek-ai/dsh-agent-presets'
