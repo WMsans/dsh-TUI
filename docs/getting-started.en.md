@@ -130,9 +130,8 @@ When overriding a row, its `config` block is replaced as a whole rather than
 deep-merged. Repeat every key you want to keep. See
 [Configuration](configuration.en.md) for examples.
 
-The root `cordis.yml` is a bare-composition example. A normal npm/profile
-installation uses `cordis.patch.yml`; do not copy the root configuration into
-the profile.
+The root `cordis.patch.yml` is the package bundle overlay applied by profile
+installation.
 
 ## Develop from source
 

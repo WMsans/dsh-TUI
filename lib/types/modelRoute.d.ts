@@ -1,7 +1,7 @@
 /**
  * Model route resolution (issue #67). The `(provider, model)` pair is a
  * single value: every source either supplies the WHOLE route or is skipped,
- * so a cordis.yml `provider`-only pin (the bundle ships
+ * so a cordis.patch.yml `provider`-only pin (the bundle ships
  * `provider: deepseek-official` without `model`) can never merge with the
  * model half of the persisted `/model` choice into a route no adapter
  * recognizes. Startup, `/new`, resume and the status line all resolve through
@@ -13,13 +13,13 @@ export interface ModelRoute {
     provider: string;
     model: string;
 }
-/** Harness default route: the final fallback when neither cordis.yml nor the persisted `/model` choice supplies one. */
+/** Harness default route: the final fallback when neither cordis.patch.yml nor the persisted `/model` choice supplies one. */
 export declare const DEFAULT_MODEL_ROUTE: ModelRoute;
 /**
- * The route cordis.yml pins explicitly — only when it names BOTH halves. A
+ * The route cordis.patch.yml pins explicitly — only when it names BOTH halves. A
  * half-pinned config counts as unset here so it cannot override half of the
  * persisted preference (issue #67).
- * @param configured - Raw `provider`/`model` keys from cordis.yml.
+ * @param configured - Raw `provider`/`model` keys from cordis.patch.yml.
  * @returns The configured route, or undefined when either half is missing.
  */
 export declare function explicitModelRoute(configured: {
@@ -27,12 +27,12 @@ export declare function explicitModelRoute(configured: {
     model?: string;
 }): ModelRoute | undefined;
 /**
- * Resolve the effective route atomically: a complete cordis.yml route wins
+ * Resolve the effective route atomically: a complete cordis.patch.yml route wins
  * whole; otherwise the persisted `/model` choice wins whole; otherwise the
  * defaults win whole — a half-pinned config is IGNORED rather than merged
  * with the defaults' other half, so no source ever contributes just one
  * half of the final route.
- * @param configured - Raw `provider`/`model` keys from cordis.yml.
+ * @param configured - Raw `provider`/`model` keys from cordis.patch.yml.
  * @param pref - The persisted `/model` choice, if any.
  * @param defaults - Final fallback route (the channel's startup route for
  *   `/new`, the harness default at boot).
@@ -45,7 +45,7 @@ export declare function resolveModelRoute(configured: {
 /**
  * The route a persisted session's own log records (issues #30/#67): the last
  * `request/header` snapshot carries the call config the agent loop builds its
- * requests from, so it IS the route a resume continues on when cordis.yml
+ * requests from, so it IS the route a resume continues on when cordis.patch.yml
  * does not pin a complete override. The status line derives the resumed
  * session's route from this so the display follows the session, not the
  * startup resolution. A log without any header (a session that never started

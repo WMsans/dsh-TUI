@@ -18,7 +18,7 @@ export interface Config {
     /** Existing session to attach; a fresh session is created when absent. */
     sessionId?: string;
     /** LLM provider route. The route resolves atomically (issue #67): when
-     *  cordis.yml names BOTH `provider` and `model`, that pair wins; otherwise
+     *  cordis.patch.yml names BOTH `provider` and `model`, that pair wins; otherwise
      *  the `/model` choice persisted in `~/.dsh-pi/model.json` wins whole;
      *  otherwise the harness defaults (`deepseek-official`). A provider-only
      *  pin never half-overrides the persisted choice. */

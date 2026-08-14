@@ -46,10 +46,8 @@ DeepSeek Harness 拥有，TUI 只消费它们。
 - `src/cc/`：为 Claude Code 风格 UI 适配的终端格式化与呈现辅助。
 - `src/*Prefs.ts`、`src/customTheme.ts`、`src/sessionHistory.ts`：持久化的
   用户偏好与 `~/.dsh-pi` 下的本地会话元数据。
-- `skills/*/SKILL.md`：随 npm 包分发的技能，由 `src/packaged-skills.ts` 注册。
 - `cordis.patch.yml`：profile 安装时使用的包级 bundle 覆盖层。行的顺序、行 ID、
   被禁用的 host 行、insert/override 语义都很关键。
-- `cordis.yml`：直接 Cordis/DSH 启动的完整裸组合示例。
 - `scripts/`：无头回归、复现环境、探针与诊断。运行前先读脚本头部说明。
 - `lib/types/`：`tsc` 的入库产物（JavaScript、声明与声明映射），由 `src/`
   生成并随 npm 分发。
@@ -197,7 +195,7 @@ TypeScript 源的脚本在头部声明 `node --import tsx/esm <script>` 形式�
 - profile 覆盖会替换整个 `config` 块。文档展示覆盖时，包含替换后必须存活的
   每个键。
 - 新增或重命名插件选项时，同步更新 `src/index.ts` 的 `Config` 接口与 Schema、
-  运行时消费、`cordis.patch.yml` 与 `cordis.yml` 的相应行，以及双 README。
+  运行时消费、`cordis.patch.yml` 的相应行，以及双 README。
 
 ### 会话与通道状态
 
@@ -262,12 +260,11 @@ TypeScript 源的脚本在头部声明 `node --import tsx/esm <script>` 形式�
 
 | 改动 | 需要同步 |
 | --- | --- |
-| 插件配置或环境行为 | `src/index.ts`、运行时消费、`cordis.patch.yml`、`cordis.yml`、`README.md`、`README_EN.md` |
+| 插件配置或环境行为 | `src/index.ts`、运行时消费、`cordis.patch.yml`、`README.md`、`README_EN.md` |
 | Slash 命令或快捷键 | `src/commands.ts`、`src/screens/Chat.tsx`、帮助/输入组件、双 README、相关技能映射/测试 |
 | 主题契约或持久化主题行为 | `src/theme.ts`、所有色板、主题 provider/picker、自定义主题解析器、主题验证、双 README |
 | 会话/channel 行为 | `src/channel.ts`、受影响的 UI 投影、编译产物、聚焦 channel/回放回归 |
 | 渲染器/布局行为 | `src/ink/` 或 Yoga 源、编译产物、CI 回归、聚焦滚动/resize/PTY 探针 |
-| 打包技能 | `skills/<name>/SKILL.md`、`src/packaged-skills.ts` 假设、暴露为 slash 命令时的提示/映射 |
 | 用户可见的文档化行为 | 中英文 README，外加适用的配置注释/帮助文本 |
 | 包版本或依赖 | `package.json`、`pnpm-lock.yaml`、适用时的生成/发布产物；不要顺手搅动旧 npm 锁文件 |
 

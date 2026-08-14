@@ -613,12 +613,12 @@ export declare function createChannel(ctx: Context, initialAgent: Agent, options
      *  `comet`/`dots`/… or `random`); default `claude`. */
     activityFrames?: string;
     /** Show the segmented context bar row in the status footer; default on
-     *  (cordis.yml `contextBar: false` hides it, issue #29). */
+     *  (cordis.patch.yml `contextBar: false` hides it, issue #29). */
     contextBar?: boolean;
-    /** cordis.yml's static preset choice (`preset` key): wins over the
+    /** cordis.patch.yml's static preset choice (`preset` key): wins over the
      *  persisted `/preset` preference for NEW sessions this channel starts. */
     configuredPreset?: string;
-    /** cordis.yml's static route (`provider`/`model` keys), undefined when
+    /** cordis.patch.yml's static route (`provider`/`model` keys), undefined when
      *  unset: wins over the persisted `/model` preference for NEW sessions
      *  only when BOTH halves are pinned (atomic rule, issue #67), and is the
      *  only route a resume overrides the target's own record with. */

@@ -119,8 +119,8 @@ $DSH_HOME/profiles/pi-tui/cordis.patch.yml
 配置一个节点时，`config` 块是整段替换，不是逐字段深合并。复制示例时需要保留
 仍然有效的字段。完整说明见[配置参考](configuration.md)。
 
-仓库根目录的 `cordis.yml` 是裸组合示例；正常的 npm/profile 安装以
-`cordis.patch.yml` 为准，不需要把根配置复制到 profile。
+仓库根目录的 `cordis.patch.yml` 是包级 bundle 覆盖层，会由 profile 安装
+自动应用。
 
 ## 从源码开发
 

@@ -852,12 +852,12 @@ export function createChannel(
      *  `comet`/`dots`/… or `random`); default `claude`. */
     activityFrames?: string
     /** Show the segmented context bar row in the status footer; default on
-     *  (cordis.yml `contextBar: false` hides it, issue #29). */
+     *  (cordis.patch.yml `contextBar: false` hides it, issue #29). */
     contextBar?: boolean
-    /** cordis.yml's static preset choice (`preset` key): wins over the
+    /** cordis.patch.yml's static preset choice (`preset` key): wins over the
      *  persisted `/preset` preference for NEW sessions this channel starts. */
     configuredPreset?: string
-    /** cordis.yml's static route (`provider`/`model` keys), undefined when
+    /** cordis.patch.yml's static route (`provider`/`model` keys), undefined when
      *  unset: wins over the persisted `/model` preference for NEW sessions
      *  only when BOTH halves are pinned (atomic rule, issue #67), and is the
      *  only route a resume overrides the target's own record with. */
@@ -1071,7 +1071,7 @@ export function createChannel(
     lastUserText: '',
     notifications: [],
     contextWindow: undefined,
-    // Explicit cordis.yml `effort` wins; otherwise the persisted Shift+Tab
+    // Explicit cordis.patch.yml `effort` wins; otherwise the persisted Shift+Tab
     // choice; the first request/header event re-asserts the adapter's truth.
     reasoningEffort: options.effort ?? readEffortPref(),
     workingActivity: undefined,
@@ -1371,7 +1371,7 @@ export function createChannel(
       // The target session's own preset (from its persisted log) — never the
       // current preference: a resume re-enters the composition its history
       // was produced under. Same rule for the route: only an explicit
-      // cordis.yml provider/model overrides the route the target's own
+      // cordis.patch.yml provider/model overrides the route the target's own
       // request/header records (issue #30) — and only as a COMPLETE pair
       // (issue #67): a provider-only pin must not merge with the recorded
       // model half into a route no adapter recognizes.
@@ -1416,7 +1416,7 @@ export function createChannel(
       state.agentId = handle.agent.id
       state.agentPreset = resumeComposed.agentPreset
       // Status-line route follows the resumed session (review feedback): the
-      // route it actually continues on — a complete cordis.yml pin, else the
+      // route it actually continues on — a complete cordis.patch.yml pin, else the
       // route its own request/header records carry. A bare log (no turn ever
       // started) records none; keep the current display as best effort.
       const resumedRoute = resumeRoute ?? recordedModelRoute(handle.agent.session.events)
@@ -1474,12 +1474,12 @@ export function createChannel(
       }
       const sessionId = SessionId(randomUUID())
       let handle: AgentHandle
-      // A fresh session composes the caller's DEFAULT preset: the cordis.yml
+      // A fresh session composes the caller's DEFAULT preset: the cordis.patch.yml
       // `preset` key wins over the persisted `/preset` choice, which wins
       // over the roster default (same precedence as activityFrames).
       const newComposed = await composePreset(ctx, options.configuredPreset ?? readPresetPref())
       // Same precedence for the route (issues #14/#30/#67): the pair resolves
-      // atomically — a complete cordis.yml route wins whole, else the
+      // atomically — a complete cordis.patch.yml route wins whole, else the
       // persisted `/model` choice (a switch earlier in this run just wrote
       // it, so `/new` follows the live model) wins whole, else the startup
       // route. A stale persisted choice that the adapter catalog rejects
@@ -2109,13 +2109,13 @@ export function createChannel(
       lines.push(`${t('doctor-session', { id: state.agentId })}${state.sessionTitle ? ' · ' + state.sessionTitle : ''}`)
       const userHome = process.env.USERPROFILE ?? homedir()
       const configCandidates = [
-        join(userHome, '.dsh-pi/cordis.yml'),
-        join(state.cwd, 'examples/pi-tui-agent/cordis.yml'),
+        join(process.env.DSH_HOME ?? join(userHome, '.dsh'), 'profiles', 'pi-tui', 'cordis.patch.yml'),
+        join(state.cwd, 'examples/pi-tui-agent/cordis.patch.yml'),
       ]
       for (const candidate of configCandidates) {
         lines.push(`${t('doctor-config', { candidate, state: existsSync(candidate) ? '✓' : t('doctor-config-missing') })}`)
       }
-      const sessionsDir = join(userHome, '.dsh-pi/sessions')
+      const sessionsDir = join(process.env.DSH_HOME ?? join(userHome, '.dsh'), 'sessions')
       lines.push(`${t('doctor-storage', { dir: sessionsDir, state: existsSync(sessionsDir) ? '✓' : t('doctor-storage-uninit') })}`)
       return lines
     },

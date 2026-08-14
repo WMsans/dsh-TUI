@@ -3,7 +3,7 @@
  * `~/.dsh-pi/model.json` (`provider` + `model` keys) so the choice survives
  * restarts — same pattern as agent-preset.json. The file is best-effort: a
  * missing/corrupt file or an incomplete route simply falls back to the
- * harness default. Explicit `provider`/`model` keys in cordis.yml win over
+ * harness default. Explicit `provider`/`model` keys in cordis.patch.yml win over
  * this preference (deployment choice over runtime preference, matching
  * activityFrames and agent-preset) — but only as a COMPLETE pair; the
  * atomic resolution itself lives in modelRoute.ts (issue #67).

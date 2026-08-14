@@ -4,7 +4,7 @@
  * restarts — same pattern as working-activity.json. The file is best-effort:
  * a missing/corrupt file or an id the roster no longer supplies simply falls
  * back to the roster default (`standard`). An explicit `preset` key in
- * cordis.yml wins over this preference (deployment choice over runtime
+ * cordis.patch.yml wins over this preference (deployment choice over runtime
  * preference, matching activityFrames).
  */
 

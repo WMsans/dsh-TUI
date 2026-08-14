@@ -131,12 +131,11 @@ Profile 模式不再使用旧的 `PI_TUI_COMPACT_RATIO`、
 | --- | --- |
 | `DEEPSEEK_API_KEY` | DeepSeek 凭证；运行模型的必需项 |
 | `DEEPSEEK_BASE_URL` | 覆盖 DeepSeek 兼容 API 端点 |
-| `PI_TUI_PERSONA` | 覆盖组合注入的 Agent persona |
 | `PI_TUI_PRESET` | 覆盖新会话默认 Agent preset |
 | `PI_TUI_THEME` | 锁定内置或自定义主题，优先于持久化选择 |
 | `PI_TUI_DISABLE_MOUSE` | 在 fullscreen 模式临时关闭鼠标处理 |
 | `DSH_PI_RESUME_SESSION` | 启动时恢复指定会话，通常由启动器设置 |
-| `DSH_PI_SESSION_ROOT` | 覆盖会话持久化位置；profile 安装时是 SQLite 数据库路径，裸 `cordis.yml` 启动时是 JSONL 根目录 |
+| `DSH_PI_SESSION_ROOT` | 覆盖会话持久化位置；profile 安装时是 SQLite 数据库路径（未安装本 patch 的裸启动不适用） |
 | `DSH_PERMISSION_MODE` | 非 Windows 平台覆盖 sandbox policy，例如 `workspace-write` 或 `danger-full-access` |
 | `DSH_PI_WORKSPACE` | Windows `dsh-pi.cmd` 采用的工作目录 |
 | `PI_TUI_DEBUG` | 启用写往 stderr 的 pi-tui 调试日志 |
@@ -153,12 +152,11 @@ Profile 模式不再使用旧的 `PI_TUI_COMPACT_RATIO`、
 - 自定义覆盖 `plan-mode` 时，`section` 必须是非空文本。
 - Profile 使用本包的 SQLite `sessions` 行，并禁用 base 的 JSONL 持久化，避免
   同一会话出现两个写入所有者。
-- `cordis.yml` 是裸组合示例，服务拓扑可能与 profile patch 不同。正常安装和用户
-  覆盖应以 `cordis.patch.yml` 为准。
+- 服务拓扑与覆盖关系由 `cordis.patch.yml` 定义；正常安装和用户覆盖都应以它
+  为准。
 
-`DSH_PI_SESSION_ROOT` 的解释也随组合而变：`dsh --profile pi-tui` 使用本包 patch
-插入的 SQLite 行，默认文件为 `~/.dsh-pi/sessions.sqlite`；直接运行
-`dsh --config cordis.yml` 时，示例挂载的是 JSONL 持久化，默认目录为
-`~/.dsh-pi/sessions/`。两种启动方式不要混用同一个已有数据目录。
+`DSH_PI_SESSION_ROOT` 在 `dsh --profile pi-tui` 启动下改写本包 patch 插入的
+SQLite 行路径，默认文件为 `~/.dsh-pi/sessions.sqlite`；未安装本 patch 的裸启动
+不适用。
 
 权限相关配置与平台差异见[架构与限制](architecture.md#权限与安全边界)。

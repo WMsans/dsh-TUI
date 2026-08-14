@@ -1,6 +1,6 @@
 /**
  * Loader-less plugin assembly probe: imports every package named in
- * cordis.yml the way the Loader would, reporting export shapes. Run with:
+ * cordis.patch.yml the way the Loader would, reporting export shapes. Run with:
  *   node --import tsx/esm scripts/probe.ts
  */
 const plugins = [

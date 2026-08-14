@@ -1,7 +1,7 @@
 /**
  * Headless regression for issue #67: the model route `(provider, model)`
  * resolves ATOMically — a source supplies the whole pair or is skipped, so a
- * cordis.yml `provider`-only pin (the bundle ships
+ * cordis.patch.yml `provider`-only pin (the bundle ships
  * `provider: deepseek-official` without `model`) can never merge with the
  * persisted `/model` choice into a mismatched route like
  * `{deepseek-official, glm-5.3}` that no adapter recognizes.
@@ -9,7 +9,7 @@
  * Scenarios:
  * 1. The issue repro: config pins provider only + pref holds a complete
  *    custom route → the pref wins WHOLE (no cross-source halves).
- * 2. A complete cordis.yml route wins whole over the pref.
+ * 2. A complete cordis.patch.yml route wins whole over the pref.
  * 3. A model-only config pin also counts as unset → pref wins whole.
  * 4. Neither config nor pref → the harness default route.
  * 5. A half-pinned config with NO pref is ignored → the defaults win whole
@@ -49,7 +49,7 @@ const PREF = { provider: 'my-gateway', model: 'glm-5.3' }
   check('provider-only config + pref -> pref wins whole', eq(route, PREF), JSON.stringify(route))
 }
 
-// 2. A complete cordis.yml route wins whole over the pref.
+// 2. A complete cordis.patch.yml route wins whole over the pref.
 {
   const config = { provider: 'my-gateway', model: 'glm-5.3-air' }
   const route = resolveModelRoute(config, PREF)

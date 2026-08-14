@@ -93,7 +93,7 @@ ConPTY.
 | `~/.dsh-pi/agent-preset.json` | Default Agent preset for new sessions |
 
 `DSH_PI_SESSION_ROOT` can override the SQLite path in the profile composition;
-when the root `cordis.yml` is launched directly, the same variable overrides
+when the root patch configuration is launched directly, the same variable overrides
 the JSONL root (default `~/.dsh-pi/sessions/`). Preference files are optional
 state: malformed or missing files fall back silently rather than preventing
 startup.

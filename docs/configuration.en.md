@@ -139,12 +139,11 @@ for the complete field reference.
 | --- | --- |
 | `DEEPSEEK_API_KEY` | Required DeepSeek credential |
 | `DEEPSEEK_BASE_URL` | Override the compatible DeepSeek API endpoint |
-| `PI_TUI_PERSONA` | Override the Agent persona injected by the composition |
 | `PI_TUI_PRESET` | Override the default Agent preset for new sessions |
 | `PI_TUI_THEME` | Pin a built-in or custom theme ahead of persisted selection |
 | `PI_TUI_DISABLE_MOUSE` | Temporarily disable mouse handling in fullscreen mode |
 | `DSH_PI_RESUME_SESSION` | Resume a session at startup, normally set by a launcher |
-| `DSH_PI_SESSION_ROOT` | Override the session persistence location; the profile uses a SQLite database path, while bare `cordis.yml` uses a JSONL root directory |
+| `DSH_PI_SESSION_ROOT` | Override the session persistence location; the profile uses a SQLite database path (a bare boot without this patch does not apply) |
 | `DSH_PERMISSION_MODE` | Override non-Windows sandbox policy, such as `workspace-write` or `danger-full-access` |
 | `DSH_PI_WORKSPACE` | Working directory used by the Windows `dsh-pi.cmd` launcher |
 | `PI_TUI_DEBUG` | Enable pi-tui diagnostics on stderr |
@@ -163,15 +162,12 @@ Do not attach it to a public issue without reviewing and redacting it.
 - A custom `plan-mode` override requires a non-empty `section`.
 - Profile mode uses this package's SQLite `sessions` row and disables base
   JSONL persistence so one writer owns each session.
-- `cordis.yml` is a bare-composition example and may have a different service
-  topology. Normal installation and user overrides should follow
-  `cordis.patch.yml`.
+- Service topology and override ordering are defined by `cordis.patch.yml`;
+  normal installation and user overrides should follow it.
 
-`DSH_PI_SESSION_ROOT` is interpreted by the active composition: `dsh --profile
-pi-tui` uses the SQLite row inserted by this package and defaults to
-`~/.dsh-pi/sessions.sqlite`; direct `dsh --config cordis.yml` uses the example's
-JSONL persistence and defaults to `~/.dsh-pi/sessions/`. Do not point both
-startup modes at the same existing data directory.
+`DSH_PI_SESSION_ROOT` overrides the SQLite row inserted by this package when
+launched with `dsh --profile pi-tui`, defaulting to
+`~/.dsh-pi/sessions.sqlite`; a bare boot without this patch does not apply.
 
 See [Architecture and limitations](architecture.en.md#permissions-and-security-boundary)
 for permission behavior and platform differences.

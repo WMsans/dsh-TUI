@@ -10,7 +10,7 @@
  * factory's `setup(agentCtx)` hook, where a composition failure rolls the
  * whole creation back instead of publishing a half-configured agent.
  *
- * A deployment without the roster (bare `dsh --config cordis.yml` boots,
+ * A deployment without the roster (a bare boot without this patch, or an
  * older CLI without the shipped preset root) composes nothing: callers get
  * no `setup` and every session shares the host composition — the behavior
  * before presets existed.

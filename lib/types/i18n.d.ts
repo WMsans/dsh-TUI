@@ -5,7 +5,7 @@
  * Resolution order mirrors the `/theme` mechanism (see themePrefs.ts):
  *
  *   1. `PI_TUI_LANG` env var (`en` / `zh`) — pinned at process start
- *   2. `lang` cordis.yml config key (see Config in index.ts)
+ *   2. `lang` cordis.patch.yml config key (see Config in index.ts)
  *   3. the persisted `/lang` choice in `~/.dsh-pi/lang.json`
  *   4. the OS locale guess (`LC_ALL` / `LC_MESSAGES` / `LANG`)
  *   5. `zh` (the original hard-coded language)
@@ -348,8 +348,8 @@ declare const dict: {
         readonly en: "Switch        /preset (picker) or /preset <id>";
     };
     readonly 'preset-persist-hint': {
-        readonly zh: "持久化      ~/.dsh-pi/agent-preset.json（重启后仍生效；cordis.yml preset 优先）";
-        readonly en: "Persisted      ~/.dsh-pi/agent-preset.json (survives restart; cordis.yml preset wins)";
+        readonly zh: "持久化      ~/.dsh-pi/agent-preset.json（重启后仍生效；cordis.patch.yml preset 优先）";
+        readonly en: "Persisted      ~/.dsh-pi/agent-preset.json (survives restart; cordis.patch.yml preset wins)";
     };
     readonly 'preset-lock-hint': {
         readonly zh: "锁定规则    已开始的会话不可切换（官方 blank-only 规则）";
@@ -444,8 +444,8 @@ declare const dict: {
         readonly en: "Launch      dsh-pi.cmd / dsh --config <either config above>";
     };
     readonly 'doctor-route-hint': {
-        readonly zh: "模型路由  由 cordis.yml 的 llm-deepseek 段决定（/model 仅提示重启生效）";
-        readonly en: "Model route  set by the llm-deepseek block in cordis.yml (/model only hints at restart)";
+        readonly zh: "模型路由  由 cordis.patch.yml 的 llm-deepseek 段决定（/model 仅提示重启生效）";
+        readonly en: "Model route  set by the llm-deepseek block in cordis.patch.yml (/model only hints at restart)";
     };
     readonly 'export-failed': {
         readonly zh: "导出失败（无法写入工作目录）";
@@ -512,8 +512,8 @@ declare const dict: {
         readonly en: "DSH hooks (dsh-hooks-claude / dsh-hooks-codex) are not mounted in this leaf.";
     };
     readonly 'hooks-mount-hint': {
-        readonly zh: "需要时可在 cordis.yml 挂载对应 hooks 插件。";
-        readonly en: "Mount the matching hooks plugin in cordis.yml when needed.";
+        readonly zh: "需要时可在 cordis.patch.yml 挂载对应 hooks 插件。";
+        readonly en: "Mount the matching hooks plugin in cordis.patch.yml when needed.";
     };
     readonly 'memory-none': {
         readonly zh: "DSH 暂无持久记忆服务。";
@@ -884,7 +884,7 @@ export declare function writeLangPref(lang: Lang, dir?: string): boolean;
 /**
  * Guess the user's language from the OS locale (`LC_ALL`, `LC_MESSAGES`,
  * `LANG`), defaulting to `zh`. Only consulted when nothing else (env var,
- * cordis.yml `lang`, persisted `/lang` choice) pinned a language.
+ * cordis.patch.yml `lang`, persisted `/lang` choice) pinned a language.
  */
 export declare function detectLocaleLang(): Lang;
 /**

@@ -27,7 +27,7 @@ import { render, ThemeProvider, AlternateScreen } from './ui.js'
  * The plugin attaches to (or creates) one agent, renders a chat transcript
  * from the agent's session log and live `session/event` records, and submits
  * user turns through `Agent.followup`. It is a client-driver front door like
- * `dsh-jsonrpc`: the surrounding `cordis.yml` supplies the agent spine, the
+ * `dsh-jsonrpc`: the surrounding `cordis.patch.yml` supplies the agent spine, the
  * LLM adapter, and the tool plugins.
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
@@ -35,7 +35,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     throw new Error('pi-tui requires an interactive terminal (stdout must be a TTY).')
   }
 
-  // UI language resolution: PI_TUI_LANG env var wins, then cordis.yml
+  // UI language resolution: PI_TUI_LANG env var wins, then cordis.patch.yml
   // `lang`, then the persisted `/lang` choice, then `zh`. Must settle
   // before the first render so every module resolves strings in the same
   // language.
@@ -111,7 +111,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     provider: config.provider,
     model: config.model,
   }
-  // Atomic route resolution (issue #67): a complete cordis.yml route wins
+  // Atomic route resolution (issue #67): a complete cordis.patch.yml route wins
   // whole, else the persisted `/model` choice wins whole, else the harness
   // defaults — a provider-only config pin never merges with the persisted
   // model half. resolveAgent validates this route on create and reports the
@@ -129,25 +129,25 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
 
   // Status-line route: the exact route the agent runs with — on create the
   // validated startup resolution, on resume the route the target session's
-  // own records carry (a complete cordis.yml pin wins over them).
+  // own records carry (a complete cordis.patch.yml pin wins over them).
   const displayRoute = createdRoute ?? startupRoute
   const channel = createChannel(ctx, agent, {
     model: displayRoute.model,
     cwd: config.cwd ?? process.cwd(),
     provider: displayRoute.provider,
-    // Raw cordis.yml route (undefined when unset): the channel's
+    // Raw cordis.patch.yml route (undefined when unset): the channel's
     // new-session path re-resolves prefs against these, and resume passes
     // only explicit values so the target session's own record wins.
     configuredModel: config.model,
     configuredProvider: config.provider,
     effort: config.effort,
     activity: config.activity,
-    // Explicit cordis.yml value (static deployment choice) wins over the
+    // Explicit cordis.patch.yml value (static deployment choice) wins over the
     // runtime `/activity` preference, which wins over the default.
     activityFrames: config.activityFrames ?? readActivityFrames() ?? 'claude',
-    // Static footer preference: cordis.yml `contextBar` (schema default on).
+    // Static footer preference: cordis.patch.yml `contextBar` (schema default on).
     contextBar: config.contextBar,
-    // Same precedence for the agent preset: cordis.yml `preset` over the
+    // Same precedence for the agent preset: cordis.patch.yml `preset` over the
     // persisted `/preset` choice; undefined adopts the roster default.
     configuredPreset: config.preset,
     agentPreset,
@@ -329,14 +329,14 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
  * without a session id.
  *
  * Preset composition (issue #8): a create resolves the requested preset
- * (cordis.yml `preset` over the persisted `/preset` choice over the roster
+ * (cordis.patch.yml `preset` over the persisted `/preset` choice over the roster
  * default) and mounts it in the factory's setup hook; a resume re-mounts the
  * preset the session's own log records. Without the roster both paths behave
  * as before presets existed.
  *
  * Model route (issues #14/#30/#67): a create adopts the caller's atomically
  * resolved route (validated against the adapter catalog below); a resume
- * passes only a COMPLETE cordis.yml route through — a provider-only pin must
+ * passes only a COMPLETE cordis.patch.yml route through — a provider-only pin must
  * not half-override the route the target session's own records carry.
  */
 async function resolveAgent(
@@ -347,7 +347,7 @@ async function resolveAgent(
   meta: { cwd: string },
   configuredPreset?: string,
 ): Promise<{ agent: Agent; handle?: AgentHandle; agentPreset?: string; route?: ModelRoute }> {
-  // Resume override (issue #67): cordis.yml overrides the target session's
+  // Resume override (issue #67): cordis.patch.yml overrides the target session's
   // recorded route only when it pins BOTH halves; undefined halves let the
   // session's own request/header records win (issue #30).
   const resumeRoute = explicitModelRoute(configuredRoute)
@@ -370,7 +370,7 @@ async function resolveAgent(
         ...(composed.setup === undefined ? {} : { setup: composed.setup }),
       })
       // Status-line route on resume: the route the session actually
-      // continues on — a complete cordis.yml pin, else the route its own
+      // continues on — a complete cordis.patch.yml pin, else the route its own
       // request/header records carry (a bare log yields undefined and the
       // caller falls back to the startup resolution, best effort).
       return {
@@ -390,7 +390,7 @@ async function resolveAgent(
   const sessionId = SessionId(randomUUID())
   const composed = await composePreset(ctx, configuredPreset ?? readPresetPref())
   // Fresh-session route precedence (issues #14/#30/#67): resolved atomically
-  // by the caller (complete cordis.yml route > the persisted `/model` choice
+  // by the caller (complete cordis.patch.yml route > the persisted `/model` choice
   // > the harness default), then validated against the adapter catalog — a
   // stale persisted choice falls back to the default route wholesale instead
   // of reaching the server as an unknown model name.

@@ -1,3 +1,5 @@
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import React from 'react'
 import { t, getLang, setLang, isLang, writeLangPref, subscribeLang } from '../i18n.js'
 import { Box, Text, useInput, ScrollBox, type ScrollBoxHandle, useTheme } from '../ui.js'
@@ -355,7 +357,7 @@ export function Chat({
       case 'lang': {
         // `/lang` shows the current UI language, `/lang en|zh` switches
         // (hot-swap, persisted to ~/.dsh-pi/lang.json). Precedence on next
-        // launch: PI_TUI_LANG > cordis.yml `lang` > the persisted choice.
+        // launch: PI_TUI_LANG > cordis.patch.yml `lang` > the persisted choice.
         const parts = rawInput.trim().split(/\s+/).filter(Boolean)
         if (parts[0] === 'status') {
           setHelpOpen(false)
@@ -542,10 +544,11 @@ export function Chat({
         return true
       }
       case 'config': {
-        const userHome = process.env.USERPROFILE ?? ''
+        const userHome = process.env.USERPROFILE ?? homedir()
+        const userConfigPath = join(process.env.DSH_HOME ?? join(userHome, '.dsh'), 'profiles', 'pi-tui', 'cordis.patch.yml')
         const lines = [
-          t('doctor-example-config', { path: `${channel.cwd}/examples/pi-tui-agent/cordis.yml` }),
-          t('doctor-user-config', { path: `${userHome}\\.dsh-pi\\cordis.yml` }),
+          t('doctor-example-config', { path: `${channel.cwd}/examples/pi-tui-agent/cordis.patch.yml` }),
+          t('doctor-user-config', { path: userConfigPath }),
           '',
           t('doctor-launch-hint'),
           t('doctor-route-hint'),

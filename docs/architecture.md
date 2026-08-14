@@ -82,8 +82,7 @@ stdout 打印诊断；使用 stderr 的 `PI_TUI_DEBUG` 或 `DSH_PI_RENDER_LOG`�
 | `~/.dsh-pi/working-activity.json` | 工作状态动画选择 |
 | `~/.dsh-pi/agent-preset.json` | 新会话默认 Agent preset |
 
-profile 可通过 `DSH_PI_SESSION_ROOT` 改写 SQLite 路径；直接运行根目录的
-`cordis.yml` 时，该变量改写的是 JSONL 根目录（默认 `~/.dsh-pi/sessions/`）。
+profile 可通过 `DSH_PI_SESSION_ROOT` 改写 SQLite 路径；直接运行根目录的 patch 配置时，该变量改写的是 JSONL 根目录（默认 `~/.dsh-pi/sessions/`）。
 偏好文件是可选状态：损坏或缺失时回退，不应阻止 TUI 启动。
 
 ## 权限与安全边界

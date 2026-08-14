@@ -20,7 +20,7 @@ export interface Config {
   /** Existing session to attach; a fresh session is created when absent. */
   sessionId?: string
   /** LLM provider route. The route resolves atomically (issue #67): when
-   *  cordis.yml names BOTH `provider` and `model`, that pair wins; otherwise
+   *  cordis.patch.yml names BOTH `provider` and `model`, that pair wins; otherwise
    *  the `/model` choice persisted in `~/.dsh-pi/model.json` wins whole;
    *  otherwise the harness defaults (`deepseek-official`). A provider-only
    *  pin never half-overrides the persisted choice. */
@@ -64,7 +64,7 @@ export interface Config {
 export const Config: Schema<Config> = Schema.object({
   sessionId: Schema.string().required(false),
   // No schema defaults on the route: a `.default()` here would make an
-  // unset key indistinguishable from an explicit cordis.yml choice and the
+  // unset key indistinguishable from an explicit cordis.patch.yml choice and the
   // persisted `/model` preference could never win (issue #30). The defaults
   // live at the end of the fallback chain in modelRoute.ts instead.
   provider: Schema.string().required(false),

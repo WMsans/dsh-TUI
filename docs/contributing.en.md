@@ -61,11 +61,8 @@ boundaries and helpers over introducing parallel abstractions.
   Claude Code-style UI.
 - `src/*Prefs.ts`, `src/customTheme.ts`, and `src/sessionHistory.ts`: persisted
   user preferences and local session metadata under `~/.dsh-pi`.
-- `skills/*/SKILL.md`: skills shipped in the npm package and registered by
-  `src/packaged-skills.ts`.
 - `cordis.patch.yml`: package bundle overlay used by profile installation.
   Ordering, row IDs, disabled host rows, and insert/override semantics matter.
-- `cordis.yml`: full bare-composition example for direct Cordis/DSH startup.
 - `scripts/`: headless regressions, reproduction harnesses, probes, and
   diagnostics. Read each script's header before running it.
 - `lib/types/`: checked-in output from `tsc` (JavaScript, declarations, and
@@ -259,7 +256,7 @@ the required credentials.
   shows an override, include every key that must survive the replacement.
 - When adding or renaming a plugin option, update the `Config` interface and
   Schema in `src/index.ts`, its consumption in runtime code, the applicable
-  rows in `cordis.patch.yml` and `cordis.yml`, and both READMEs.
+  rows in `cordis.patch.yml`, and both READMEs.
 
 ### Session And Channel State
 
@@ -338,12 +335,11 @@ the required credentials.
 
 | If you change | Keep these in sync |
 | --- | --- |
-| Plugin config or environment behavior | `src/index.ts`, runtime consumer, `cordis.patch.yml`, `cordis.yml`, `README.md`, `README_EN.md` |
+| Plugin config or environment behavior | `src/index.ts`, runtime consumer, `cordis.patch.yml`, `README.md`, `README_EN.md` |
 | Slash commands or shortcuts | `src/commands.ts`, `src/screens/Chat.tsx`, help/input components, both READMEs, relevant skill mapping/tests |
 | Theme contract or persisted theme behavior | `src/theme.ts`, all palettes, theme provider/picker, custom-theme parser, theme verification, both READMEs |
 | Session/channel behavior | `src/channel.ts`, affected UI projections, compiled output, focused channel/replay regression |
 | Renderer/layout behavior | `src/ink/` or Yoga source, compiled output, CI regressions, focused scroll/resize/PTY probe |
-| Packaged skill | `skills/<name>/SKILL.md`, `src/packaged-skills.ts` assumptions, command prompt/mapping if exposed as a slash command |
 | User-facing documented behavior | Chinese and English READMEs, plus config comments/help text where applicable |
 | Package version or dependency | `package.json`, `pnpm-lock.yaml`, generated/published artifacts as applicable; do not churn the legacy npm lock incidentally |
 
