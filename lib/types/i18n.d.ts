@@ -295,34 +295,6 @@ declare const dict: {
         readonly zh: "工具 {{n}}";
         readonly en: "Tools {{n}}";
     };
-    readonly 'skill-audit-prompt': {
-        readonly zh: "请使用 audit 技能对当前项目做一次全面的代码审计，找出安全、正确性与质量问题。";
-        readonly en: "Use the audit skill to do a thorough code audit of the current project, finding security, correctness and quality issues.";
-    };
-    readonly 'skill-bug-prompt': {
-        readonly zh: "请使用 bug 技能协助我记录一份完整的 bug 报告（现象、复现步骤、期望行为）。";
-        readonly en: "Use the bug skill to help me write a complete bug report (symptoms, reproduction steps, expected behavior).";
-    };
-    readonly 'skill-practice-prompt': {
-        readonly zh: "请使用 practice 技能陪我进行一轮编程练习。";
-        readonly en: "Use the practice skill to run a round of programming practice with me.";
-    };
-    readonly 'skill-review-prompt': {
-        readonly zh: "请使用 review 技能对当前项目做一次全面的代码评审。";
-        readonly en: "Use the review skill to do a thorough code review of the current project.";
-    };
-    readonly 'skill-pr-comments-prompt': {
-        readonly zh: "请使用 pr-comments 技能审查当前分支的拉取请求评论并给出改进建议。";
-        readonly en: "Use the pr-comments skill to review pull request comments on the current branch and suggest improvements.";
-    };
-    readonly 'skill-release-notes-prompt': {
-        readonly zh: "请使用 release-notes 技能为当前项目生成发布说明。";
-        readonly en: "Use the release-notes skill to generate release notes for the current project.";
-    };
-    readonly 'skill-vuln-check-prompt': {
-        readonly zh: "请使用 vuln-check 技能对当前项目做一次安全漏洞检查。";
-        readonly en: "Use the vuln-check skill to run a security vulnerability check on the current project.";
-    };
     readonly 'context-loaded': {
         readonly zh: "已加载上下文";
         readonly en: "Context loaded";
