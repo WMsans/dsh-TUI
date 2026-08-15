@@ -71,7 +71,8 @@ dsh-base -> other bundles -> dsh-pi-tui patch -> user profile patch
 
 The base supplies agent, model, session, filesystem, shell, policy, and
 registry services. The plugin patch overrides or inserts the TUI, agent-preset
-roster, SQLite session persistence, and live activity row.
+roster, and live activity row, and overrides the JSONL session persistence
+root only when `DSH_PI_SESSION_ROOT` is set.
 
 `dsh-working-activity` is already a dependency of this package and is inserted
 by the `dsh-pi-tui` patch. Do not separately add `dsh-working-activity` to the

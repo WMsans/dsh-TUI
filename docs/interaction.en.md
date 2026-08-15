@@ -147,7 +147,6 @@ to inspect the complete surface available in the current composition.
 | Status | `/status`, `/cost`, `/config`, `/doctor`, `/init`, `/agents` |
 | Model and display | `/model`, `/thinking`, `/tokens`, `/activity`, `/preset`, `/theme`, `/lang` |
 | Account and policy | `/login`, `/logout`, `/permissions`, `/add-dir`, `/hooks`, `/mcp`, `/memory` |
-| Packaged skills | `/audit`, `/bug`, `/practice`, `/review`, `/pr_comments`, `/release-notes`, `/vuln-check` |
 | Other | `/update`, `/vim`, `/terminal-setup`, `/connect`, `/help`, `/exit` |
 | Registry | `/plan`, `/goal`, and any other command registered by the DSH composition |
 
@@ -169,9 +168,6 @@ Additional forms:
   without restarting.
 - `/plan [off|message]` and `/goal ...` are handled by DSH command plugins and
   recorded as session events.
-- Skill commands submit activation prompts. The actual skill is loaded through
-  the DSH skill registry. Packaged `skills/` register at startup and may be
-  overridden by same-name project or user skills.
 
 `/vim`, `/connect`, `/hooks`, and `/memory` are currently compatibility
 placeholders. When the DSH composition has no matching capability, each

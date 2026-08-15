@@ -22,7 +22,7 @@ Cordis profile
 | 模块 | 所有权 |
 | --- | --- |
 | `src/index.ts` | Cordis 插件名称、注入声明、配置接口与 Schema；保持入口轻量并延迟加载 runtime |
-| `src/plugin.ts` | TTY 检查、问卷与 Skills 注册、Agent 创建/恢复、React 挂载、统一退出清理 |
+| `src/plugin.ts` | TTY 检查、问卷注册、Agent 创建/恢复、React 挂载、统一退出清理 |
 | `src/channel.ts` | 将 DSH 持久化事件投影为 transcript；提供 submit、steer、resume、rewind、model/preset 等动作 |
 | `src/screens/Chat.tsx` | modal 优先级、全局按键、滚动/搜索/选择状态、slash command 分发 |
 | `src/components/` | 用户界面和 design-system；不直接拥有 Agent 或 session 真相 |
@@ -74,7 +74,7 @@ stdout 打印诊断；使用 stderr 的 `PI_TUI_DEBUG` 或 `DSH_PI_RENDER_LOG`�
 
 | 路径 | 内容 |
 | --- | --- |
-| `~/.dsh-pi/sessions.sqlite` | profile patch 默认的 DSH SQLite 会话事件 |
+| `$DSH_HOME/sessions`（默认 `~/.dsh/sessions`） | DSH JSONL 会话事件（与 dsh web 共享的 session-persistence-jsonl） |
 | `~/.dsh-pi/resume.txt` | Windows 启动器和退出提示使用的最近 session ID |
 | `~/.dsh-pi/last-used.json` | `/resume` 最近使用排序元数据 |
 | `~/.dsh-pi/theme.json` | 当前主题选择 |
@@ -82,8 +82,9 @@ stdout 打印诊断；使用 stderr 的 `PI_TUI_DEBUG` 或 `DSH_PI_RENDER_LOG`�
 | `~/.dsh-pi/working-activity.json` | 工作状态动画选择 |
 | `~/.dsh-pi/agent-preset.json` | 新会话默认 Agent preset |
 
-profile 可通过 `DSH_PI_SESSION_ROOT` 改写 SQLite 路径；直接运行根目录的 patch 配置时，该变量改写的是 JSONL 根目录（默认 `~/.dsh-pi/sessions/`）。
-偏好文件是可选状态：损坏或缺失时回退，不应阻止 TUI 启动。
+profile 可通过 `DSH_PI_SESSION_ROOT` 改写 JSONL 会话根目录（默认
+`$DSH_HOME/sessions`）。偏好文件是可选状态：损坏或缺失时回退，不应阻止 TUI
+启动。
 
 ## 权限与安全边界
 

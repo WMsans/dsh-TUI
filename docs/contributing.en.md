@@ -25,9 +25,9 @@ contract for humans and coding agents working on `dsh-pi-tui`.
 
 `dsh-pi-tui` is a single-package, ESM-only TypeScript project. It provides a
 React terminal UI front door for DeepSeek Harness through Cordis. The package
-owns the TUI, its local command surface, packaged skills, and a ported Ink/Yoga
-renderer. DeepSeek Harness owns the agent, session, model, tool, persistence,
-and policy domains that the TUI consumes.
+owns the TUI, its local command surface, and a ported Ink/Yoga renderer.
+DeepSeek Harness owns the agent, session, model, tool, persistence, and policy
+domains that the TUI consumes.
 
 Before making a broad change, read `package.json`, the relevant README section,
 and every source file being edited. Prefer the repository's existing service
@@ -287,11 +287,7 @@ the required credentials.
   regression for conflicts with existing modes.
 - Local slash commands are declared in `src/commands.ts` and dispatched in
   `Chat.tsx`; registry commands are merged at runtime. When adding a command,
-  update declaration, dispatch, help/documentation, and any packaged skill
-  mapping together.
-- Skill command spelling is not always the directory spelling. For example,
-  the local `/pr_comments` command activates the packaged `pr-comments` skill.
-  Preserve explicit mappings and host naming constraints.
+  update declaration, dispatch, and help/documentation together.
 - Keep `ask_user_question` serialized through `QuestionStore`; concurrent
   questions are intentionally presented FIFO and summarized after completion.
 
@@ -336,7 +332,7 @@ the required credentials.
 | If you change | Keep these in sync |
 | --- | --- |
 | Plugin config or environment behavior | `src/index.ts`, runtime consumer, `cordis.patch.yml`, `README.md`, `README_EN.md` |
-| Slash commands or shortcuts | `src/commands.ts`, `src/screens/Chat.tsx`, help/input components, both READMEs, relevant skill mapping/tests |
+| Slash commands or shortcuts | `src/commands.ts`, `src/screens/Chat.tsx`, help/input components, both READMEs |
 | Theme contract or persisted theme behavior | `src/theme.ts`, all palettes, theme provider/picker, custom-theme parser, theme verification, both READMEs |
 | Session/channel behavior | `src/channel.ts`, affected UI projections, compiled output, focused channel/replay regression |
 | Renderer/layout behavior | `src/ink/` or Yoga source, compiled output, CI regressions, focused scroll/resize/PTY probe |

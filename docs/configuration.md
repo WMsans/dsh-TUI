@@ -91,8 +91,8 @@ Profile 启动按顺序叠加 `dsh-base`、已安装 bundle、`dsh-pi-tui` 的�
 `agent.cordis.yml`。默认 `DSH_HOME` 下的路径即 `~/.dsh/.agent-presets/`。
 
 从 0.3 起，模型侧工具、plan、compaction、delegation 等由 preset 自己组合。
-Profile 模式不再使用旧的 `PI_TUI_COMPACT_RATIO`、
-`PI_TUI_COMPACT_RETAIN` 或 pi-tui 深度限制；这些策略应在 preset 中配置。
+Profile 模式不再使用旧的 compact-ratio 可调项或 pi-tui 深度限制；这些策略应
+在 preset 中配置。
 
 ## MCP
 
@@ -135,7 +135,7 @@ Profile 模式不再使用旧的 `PI_TUI_COMPACT_RATIO`、
 | `PI_TUI_THEME` | 锁定内置或自定义主题，优先于持久化选择 |
 | `PI_TUI_DISABLE_MOUSE` | 在 fullscreen 模式临时关闭鼠标处理 |
 | `DSH_PI_RESUME_SESSION` | 启动时恢复指定会话，通常由启动器设置 |
-| `DSH_PI_SESSION_ROOT` | 覆盖会话持久化位置；profile 安装时是 SQLite 数据库路径（未安装本 patch 的裸启动不适用） |
+| `DSH_PI_SESSION_ROOT` | 覆盖 JSONL 会话持久化根目录；默认 `$DSH_HOME/sessions` |
 | `DSH_PERMISSION_MODE` | 非 Windows 平台覆盖 sandbox policy，例如 `workspace-write` 或 `danger-full-access` |
 | `DSH_PI_WORKSPACE` | Windows `dsh-pi.cmd` 采用的工作目录 |
 | `PI_TUI_DEBUG` | 启用写往 stderr 的 pi-tui 调试日志 |
@@ -150,13 +150,12 @@ Profile 模式不再使用旧的 `PI_TUI_COMPACT_RATIO`、
   但 profile patch 不应重复插入。
 - 自定义插入 subagent provider 时，核心 `subagent` 服务必须先挂载。
 - 自定义覆盖 `plan-mode` 时，`section` 必须是非空文本。
-- Profile 使用本包的 SQLite `sessions` 行，并禁用 base 的 JSONL 持久化，避免
-  同一会话出现两个写入所有者。
+- Profile 沿用 base 的 JSONL 会话持久化（`session-persistence-jsonl`），本包
+  patch 只在 `DSH_PI_SESSION_ROOT` 设置时覆盖其 `root`。
 - 服务拓扑与覆盖关系由 `cordis.patch.yml` 定义；正常安装和用户覆盖都应以它
   为准。
 
-`DSH_PI_SESSION_ROOT` 在 `dsh --profile pi-tui` 启动下改写本包 patch 插入的
-SQLite 行路径，默认文件为 `~/.dsh-pi/sessions.sqlite`；未安装本 patch 的裸启动
-不适用。
+`DSH_PI_SESSION_ROOT` 在 profile 启动下改写 JSONL 会话持久化的根目录，默认
+为 `$DSH_HOME/sessions`（未设置 `DSH_HOME` 时通常为 `~/.dsh/sessions`）。
 
 权限相关配置与平台差异见[架构与限制](architecture.md#权限与安全边界)。

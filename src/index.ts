@@ -1,9 +1,9 @@
 /**
- * pi-tui plugin entry. The TUI implementation lives in `./plugin.tsx` (its
- * render path is JSX); this module owns the plugin surface (`name`/`inject`/
- * `Config`/`apply`) at the canonical `src/index.ts` location and delegates
- * `apply` through a dynamic import so entry-scanning tooling and the Loader
- * resolve a plain `.ts` module.
+ * pi-tui plugin entry. The TUI implementation lives in `./plugin.ts`; this
+ * module owns the plugin surface (`name`/`inject`/`Config`/`apply`) at the
+ * canonical `src/index.ts` location and delegates `apply` through a dynamic
+ * import so entry-scanning tooling and the Loader resolve a plain `.ts`
+ * module.
  * @module @deepseek-ai/dsh-pi-tui
  */
 import type { Context } from '@deepseek-ai/cordis'
@@ -80,13 +80,13 @@ export const Config: Schema<Config> = Schema.object({
 })
 
 /**
- * Start the interactive TUI front door, delegating to the JSX implementation
- * in `./plugin.tsx` (see its module doc for the full contract).
+ * Start the interactive TUI front door, delegating to the implementation in
+ * `./plugin.ts` (see its module doc for the full contract).
  * @param ctx - the plugin context.
  * @param config - the validated pi-tui configuration.
  * @returns a promise settling when the TUI teardown completes.
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
-  const { apply: ccTuiApply } = await import('./plugin.js')
-  return ccTuiApply(ctx, config)
+  const { apply: piTuiApply } = await import('./plugin.js')
+  return piTuiApply(ctx, config)
 }

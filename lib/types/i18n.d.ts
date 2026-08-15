@@ -440,8 +440,8 @@ declare const dict: {
         readonly en: "User config  {{path}}";
     };
     readonly 'doctor-launch-hint': {
-        readonly zh: "启动方式  dsh-pi.cmd / dsh --config <上述任一配置>";
-        readonly en: "Launch      dsh-pi.cmd / dsh --config <either config above>";
+        readonly zh: "启动方式  dsh --profile pi-tui（Windows: dsh-pi.cmd）";
+        readonly en: "Launch      dsh --profile pi-tui (Windows: dsh-pi.cmd)";
     };
     readonly 'doctor-route-hint': {
         readonly zh: "模型路由  由 cordis.patch.yml 的 llm-deepseek 段决定（/model 仅提示重启生效）";

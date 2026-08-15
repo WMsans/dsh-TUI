@@ -148,7 +148,7 @@ writePreBootDiagnostic()
 // External plugin bundles live under $DSH_HOME/plugins/<name>/.
 // Each has a cordis.patch.yml that the Loader applies as an additional
 // layer. They are loaded between working-activity and pi-tui so pi-tui's
-// overrides (persona, llm config) take precedence.
+// overrides (llm config and other host rows) take precedence.
 const pluginsDir = join(dshHome, 'plugins')
 const externalPatchFiles: string[] = []
 if (existsSync(pluginsDir)) {
@@ -192,10 +192,11 @@ const activityPatches: PatchOptions[] = loadOverlayPatches('dsh', activityPatchP
 //    loaded before pi-tui so pi-tui's overrides take precedence.
 const externalPatches: PatchOptions[] = externalPatchFiles.flatMap(f => loadOverlayPatches('dsh', f))
 
-// 4. dsh-pi-tui: overrides base rows (persona, llm, compact, etc.),
-//    overrides working-activity cadence, inserts pi-tui front door + SQLite.
-const ccTuiPatchPath = resolve(workspace, 'packages/ui/pi-tui/cordis.patch.yml')
-const ccTuiPatches: PatchOptions[] = loadOverlayPatches('dsh', ccTuiPatchPath)
+// 4. dsh-pi-tui: overrides base rows (llm, compact, session persistence,
+//    etc.), overrides working-activity cadence, and inserts the pi-tui front
+//    door plus the agent-presets roster.
+const piTuiPatchPath = resolve(workspace, 'packages/ui/pi-tui/cordis.patch.yml')
+const piTuiPatches: PatchOptions[] = loadOverlayPatches('dsh', piTuiPatchPath)
 
 // 4. User layers (optional): profile-local + home-level patches.
 const userProfilePatches: PatchOptions[] = existsSync(userPatch)
@@ -209,7 +210,7 @@ const allPatches: PatchOptions[] = [
   ...basePatches,
   ...activityPatches,
   ...externalPatches,
-  ...ccTuiPatches,
+  ...piTuiPatches,
   ...userProfilePatches,
   ...homeProfilePatches,
 ]
@@ -266,7 +267,7 @@ try {
     const composeLive = (): PatchOptions[] => structuredClone([
       ...basePatches,
       ...activityPatches,
-      ...ccTuiPatches,
+      ...piTuiPatches,
       ...existsSync(userPatch) ? loadOverlayPatches('dsh', userPatch) : [],
       ...existsSync(homePatch) ? loadOverlayPatches('dsh', homePatch) : [],
     ])

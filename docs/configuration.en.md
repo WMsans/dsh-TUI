@@ -97,9 +97,9 @@ Place a custom preset at `$DSH_HOME/.agent-presets/<name>/` with an
 `~/.dsh/.agent-presets/`.
 
 Since 0.3, model-side tools, planning, compaction, and delegation are owned by
-the preset. Profile mode no longer uses the old `PI_TUI_COMPACT_RATIO`,
-`PI_TUI_COMPACT_RETAIN`, or pi-tui subagent-depth customization; configure
-those policies in the preset instead.
+the preset. Profile mode no longer uses the old compact-ratio tunables or
+pi-tui subagent-depth customization; configure those policies in the preset
+instead.
 
 ## MCP
 
@@ -143,7 +143,7 @@ for the complete field reference.
 | `PI_TUI_THEME` | Pin a built-in or custom theme ahead of persisted selection |
 | `PI_TUI_DISABLE_MOUSE` | Temporarily disable mouse handling in fullscreen mode |
 | `DSH_PI_RESUME_SESSION` | Resume a session at startup, normally set by a launcher |
-| `DSH_PI_SESSION_ROOT` | Override the session persistence location; the profile uses a SQLite database path (a bare boot without this patch does not apply) |
+| `DSH_PI_SESSION_ROOT` | Override the JSONL session persistence root; default `$DSH_HOME/sessions` |
 | `DSH_PERMISSION_MODE` | Override non-Windows sandbox policy, such as `workspace-write` or `danger-full-access` |
 | `DSH_PI_WORKSPACE` | Working directory used by the Windows `dsh-pi.cmd` launcher |
 | `PI_TUI_DEBUG` | Enable pi-tui diagnostics on stderr |
@@ -160,14 +160,15 @@ Do not attach it to a public issue without reviewing and redacting it.
 - When manually inserting a subagent provider, mount the core `subagent`
   service first.
 - A custom `plan-mode` override requires a non-empty `section`.
-- Profile mode uses this package's SQLite `sessions` row and disables base
-  JSONL persistence so one writer owns each session.
+- Profile mode keeps the base JSONL session persistence
+  (`session-persistence-jsonl`); this package's patch only overrides its
+  `root` when `DSH_PI_SESSION_ROOT` is set.
 - Service topology and override ordering are defined by `cordis.patch.yml`;
   normal installation and user overrides should follow it.
 
-`DSH_PI_SESSION_ROOT` overrides the SQLite row inserted by this package when
-launched with `dsh --profile pi-tui`, defaulting to
-`~/.dsh-pi/sessions.sqlite`; a bare boot without this patch does not apply.
+`DSH_PI_SESSION_ROOT` overrides the JSONL session persistence root under a
+profile launch, defaulting to `$DSH_HOME/sessions` (normally `~/.dsh/sessions`
+when `DSH_HOME` is unset).
 
 See [Architecture and limitations](architecture.en.md#permissions-and-security-boundary)
 for permission behavior and platform differences.

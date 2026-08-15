@@ -51,9 +51,9 @@
   disabled: true
 
 # compaction lives in the preset's own isolate realm (standard/code/cordis
-# carry `compaction-basic` with package defaults; minimal has none). The
-# The old compact-ratio tunables retired with this host
-# row — preset compositions own their compaction config.
+# carry `compaction-basic` with package defaults; minimal has none). The old
+# compact-ratio tunables retired with this host row — preset compositions
+# own their compaction config.
 - id: compaction-basic
   disabled: true
 
@@ -148,9 +148,9 @@
 # (mounted before this layer); do not insert it again — the include patch
 # semantics would create a duplicate row. pi-tui defensively creates the
 # service on its own context when no composition provides it (bare
-# boots without the bundle patch), then mounts the model-facing
-# ask_user_question tool and registers the questionnaire provider on
-# `ctx.userQuestions`.
+# boots without the bundle patch) and only registers the questionnaire
+# provider on `ctx.userQuestions` — the UI-side seam that feeds the TUI
+# question panel.
 
 - insert:
     # The agent-preset roster (issue #8): `ctx.agentPresets`, the service the

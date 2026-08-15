@@ -22,7 +22,7 @@ Cordis profile
 | Module | Owns |
 | --- | --- |
 | `src/index.ts` | Cordis plugin name, injection declaration, config interface, and Schema; keep the entry small and lazy |
-| `src/plugin.ts` | TTY guard, questionnaire/skill registration, Agent create/resume, React mount, and the single cleanup funnel |
+| `src/plugin.ts` | TTY guard, questionnaire registration, Agent create/resume, React mount, and the single cleanup funnel |
 | `src/channel.ts` | DSH event projection plus submit, steer, resume, rewind, model, and preset actions |
 | `src/screens/Chat.tsx` | Modal precedence, global keys, scroll/search/selection state, and slash dispatch |
 | `src/components/` | User views and design-system primitives; no Agent or session source of truth |
@@ -84,7 +84,7 @@ ConPTY.
 
 | Path | Contents |
 | --- | --- |
-| `~/.dsh-pi/sessions.sqlite` | DSH SQLite session events from the profile patch |
+| `$DSH_HOME/sessions` (default `~/.dsh/sessions`) | DSH JSONL session events (`session-persistence-jsonl`, shared with dsh web) |
 | `~/.dsh-pi/resume.txt` | Recent session ID used by the Windows launcher and exit hint |
 | `~/.dsh-pi/last-used.json` | `/resume` recency metadata |
 | `~/.dsh-pi/theme.json` | Current theme selection |
@@ -92,11 +92,9 @@ ConPTY.
 | `~/.dsh-pi/working-activity.json` | Activity animation selection |
 | `~/.dsh-pi/agent-preset.json` | Default Agent preset for new sessions |
 
-`DSH_PI_SESSION_ROOT` can override the SQLite path in the profile composition;
-when the root patch configuration is launched directly, the same variable overrides
-the JSONL root (default `~/.dsh-pi/sessions/`). Preference files are optional
-state: malformed or missing files fall back silently rather than preventing
-startup.
+`DSH_PI_SESSION_ROOT` can override the JSONL session root (default
+`$DSH_HOME/sessions`). Preference files are optional state: malformed or
+missing files fall back silently rather than preventing startup.
 
 ## Permissions and security boundary
 

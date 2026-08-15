@@ -18,7 +18,7 @@ import assert from 'node:assert/strict'
 
 // Point HOME/USERPROFILE at a throwaway dir BEFORE importing the modules, so
 // their module-level dirs (~/.dsh-pi, ~/.dsh-pi/themes) resolve there.
-const tmpHome = mkdtempSync(join(tmpdir(), 'dshcc-theme-test-'))
+const tmpHome = mkdtempSync(join(tmpdir(), 'dshpi-theme-test-'))
 process.env.USERPROFILE = tmpHome
 process.env.HOME = tmpHome
 

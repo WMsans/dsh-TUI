@@ -16,8 +16,8 @@
 ## 范围（Scope）
 
 `dsh-pi-tui` 是单包、纯 ESM 的 TypeScript 项目：为 DeepSeek Harness 提供
-React 终端 UI 前门（通过 Cordis 挂载）。包内拥有 TUI、本地命令面、打包技能
-以及移植的 Ink/Yoga 渲染器；Agent、会话、模型、工具、持久化与策略域由
+React 终端 UI 前门（通过 Cordis 挂载）。包内拥有 TUI、本地命令面以及移植的
+Ink/Yoga 渲染器；Agent、会话、模型、工具、持久化与策略域由
 DeepSeek Harness 拥有，TUI 只消费它们。
 
 做大改动前，先读 `package.json`、相关 README 章节和你将要编辑的每个源文件。
@@ -221,9 +221,7 @@ TypeScript 源的脚本在头部声明 `node --import tsx/esm <script>` 形式�
 - 不要在单个组件里硬编码新快捷键就完事。同步更新相关帮助 UI 与双 README
   快捷键表，并为与既有模式的冲突新增或扩展回归。
 - 本地 slash 命令在 `src/commands.ts` 声明、`Chat.tsx` 分发；注册表命令运行时
-  合并。新增命令时同步更新声明、分发、帮助/文档与打包技能映射。
-- 技能命令拼写不总等于目录拼写（如本地 `/pr_comments` 激活打包的
-  `pr-comments` 技能）。保留显式映射与 host 命名约束。
+  合并。新增命令时同步更新声明、分发与帮助/文档。
 - `ask_user_question` 必须经 `QuestionStore` 串行化；并发问题刻意 FIFO 呈现，
   结束后汇总。
 
@@ -261,7 +259,7 @@ TypeScript 源的脚本在头部声明 `node --import tsx/esm <script>` 形式�
 | 改动 | 需要同步 |
 | --- | --- |
 | 插件配置或环境行为 | `src/index.ts`、运行时消费、`cordis.patch.yml`、`README.md`、`README_EN.md` |
-| Slash 命令或快捷键 | `src/commands.ts`、`src/screens/Chat.tsx`、帮助/输入组件、双 README、相关技能映射/测试 |
+| Slash 命令或快捷键 | `src/commands.ts`、`src/screens/Chat.tsx`、帮助/输入组件、双 README |
 | 主题契约或持久化主题行为 | `src/theme.ts`、所有色板、主题 provider/picker、自定义主题解析器、主题验证、双 README |
 | 会话/channel 行为 | `src/channel.ts`、受影响的 UI 投影、编译产物、聚焦 channel/回放回归 |
 | 渲染器/布局行为 | `src/ink/` 或 Yoga 源、编译产物、CI 回归、聚焦滚动/resize/PTY 探针 |

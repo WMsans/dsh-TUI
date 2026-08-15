@@ -68,7 +68,8 @@ dsh-base -> 其他 bundle -> dsh-pi-tui patch -> 用户 profile patch
 ```
 
 base 提供 Agent、模型、会话、文件、Shell、策略和注册表等服务；本插件的 patch
-覆盖或插入 TUI、Agent preset 名册、SQLite 会话持久化与工作状态行。
+覆盖或插入 TUI、Agent preset 名册与工作状态行，并在 `DSH_PI_SESSION_ROOT`
+设置时覆盖 JSONL 会话持久化根目录。
 
 `dsh-working-activity` 已经是本包依赖，并由 `dsh-pi-tui` 的 patch 自动插入。
 不要对同一个 profile 再单独执行 `add dsh-working-activity`，否则可能出现重复行。
