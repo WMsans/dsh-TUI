@@ -7,7 +7,7 @@ const { spawn } = require('D:/code/projects/test-ccch1mneyyy/packages/pty/pty-lo
 const fs = require('fs')
 const path = require('path')
 
-const CC = 'D:\\code\\projects\\test-ccch1mneyyy\\packages\\ui\\pi-tui'
+const PI_TUI_DIR = 'D:\\code\\projects\\test-ccch1mneyyy\\packages\\ui\\pi-tui'
 const COMMIT_LOG = 'D:\\tmp\\commit-log.txt'
 const HEAP_WATCH = process.env.USERPROFILE + '\\.dsh-pi\\heap-watch.log'
 const ROUNDS = Number(process.argv[2] || 2)
@@ -23,7 +23,7 @@ const pty = spawn('cmd.exe', ['/c', 'dsh-pi.cmd'], {
   name: 'xterm-256color',
   cols: 120,
   rows: 36,
-  cwd: CC,
+  cwd: PI_TUI_DIR,
   env: {
     ...process.env,
     CLAUDE_CODE_COMMIT_LOG: COMMIT_LOG,
